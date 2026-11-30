@@ -318,7 +318,7 @@ function openProduct(item) {
 async function shareProduct(item) {
   const shareData = {
     title: item.title,
-    text: `发现一个好价：${item.title}`,
+    text: `在拾惠集发现：${item.title}`,
     url: item.url,
   };
   if (navigator.share) {

@@ -1,12 +1,12 @@
 {
-  "name": "好价精选",
-  "short_name": "好价",
-  "description": "每日优惠好物精选",
+  "name": "拾惠集",
+  "short_name": "拾惠",
+  "description": "认真挑，放心买",
   "start_url": "./",
   "scope": "./",
   "display": "standalone",
-  "background_color": "#f4f6f7",
-  "theme_color": "#17212c",
+  "background_color": "#f2e9dd",
+  "theme_color": "#f2e9dd",
   "icons": [
     {
       "src": "./assets/favicon.svg",

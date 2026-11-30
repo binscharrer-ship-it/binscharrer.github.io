@@ -1,4 +1,4 @@
-const CACHE_NAME = "haojia-shell-v5";
+const CACHE_NAME = "shihuiji-shell-v6";
 const APP_SHELL = [
   "./",
   "./index.html",
