@@ -13,6 +13,7 @@ on:
       - "cihu-union-cloud/**"
       - "battery-h5/**"
       - "haojia/**"
+      - "xinyu/**"
       - ".github/workflows/pages.yml"
   workflow_dispatch:
 
@@ -46,6 +47,7 @@ jobs:
           cp -R cihu-union-cloud _site/cihu-union-cloud
           cp -R battery-h5 _site/battery-h5
           cp -R haojia _site/haojia
+          cp -R xinyu _site/xinyu
 
       - name: Upload Pages artifact
         uses: actions/upload-pages-artifact@v3
