@@ -801,6 +801,27 @@
     );
   }
 
+  // Append to preserve existing saved market IDs.
+  MARKET_CATALOG.purple.names.push("紫祖母晶");
+  MARKET_CATALOG.green.names.push("绿祖母晶","和田玉碧玉","和田玉晴水料");
+  MARKET_CATALOG.red.names.push("粉祖母晶","锦鲤胶花");
+  MARKET_CATALOG.white.names.push("斯里兰卡白月光石");
+  const commonNames="红胶花 黄胶花 白幽灵 紫水晶 白水晶 蓝晶石 青金石 草莓晶 粉水晶 紫龙晶 紫祖母晶 绿祖母晶 绿松石 海蓝宝 南红玛瑙 朱砂 喜马拉雅白水晶 斯里兰卡白月光石 和田玉碧玉 和田玉晴水料 粉祖母晶 黄虎眼石 红虎眼石 锦鲤胶花 天河石".split(" ");
+  const displayNames={红胶花水晶:"红胶花",黄胶花水晶:"黄胶花",粉晶:"粉水晶",喜马拉雅白:"喜马拉雅白水晶"};
+  const material={
+    紫祖母晶:"浅紫里带着雾白的层次。用白幽灵过渡到紫龙晶，让深紫只在手腕正面出现。",
+    绿祖母晶:"浓绿和浅绿在一颗珠子里交错。两侧各留一颗透明白水晶，能看清深浅变化。",
+    粉祖母晶:"浅粉的底色与细碎的明暗面相叠。和柔雾感的粉水晶并排，比较两者的透光感。",
+    朱砂:"细细的红色颗粒聚成浓郁的朱红。小颗点缀在深色碧玉间，红绿对比更鲜明。",
+    喜马拉雅白水晶:"透亮的底色里散着细白冰纹。选一颗纹路清楚的，穿在两颗海蓝宝之间。",
+    斯里兰卡白月光石:"乳白的底色里浮着一层淡蓝光。把它放在蓝晶石和白水晶之间，衔接深蓝与透明。",
+    和田玉碧玉:"菠菜绿里有浓淡起伏。用一枚金色花托收住深绿，旁边留一颗晴水料。",
+    和田玉晴水料:"浅青绿带着淡淡的水雾感。搭配白月光石，整串会呈现柔和的冷色过渡。",
+    锦鲤胶花:"橘红与乳白在透明底色里错落分布。取一颗作中心，两侧依次排红胶花、白水晶。",
+    白幽灵:"看透明珠子里一层层叠起的白色轮廓。配紫水晶时，白色层纹会更显眼。",
+    绿松石:"蓝绿底色里穿过深色细纹。与青金石相邻，配一枚银色花托提亮。",
+    南红玛瑙:"从橘红到柿红，浅色条带勾出深浅。用小颗黄虎眼石呼应暖色。",
+  };
   const MARKET_CRYSTALS = createMarketCrystals();
   const CRYSTALS_BASE = [...BASE_CRYSTALS, ...EXTRA_CRYSTALS, ...MARKET_CRYSTALS];
   const BEAD_STYLE_BY_ID = {
@@ -848,7 +869,8 @@
     'labradorite sunstone howlite red-flower yellow-flower red-tiger strawberry green-phantom red-agate blue-lace white-agate black-agate prehnite fluorite black-tourmaline peridot',
     'rhodochrosite morganite kyanite iolite kunzite 薰衣草紫 巴西紫 乌拉圭紫',
     '白幽灵 白兔毛 白珍珠 白蝶贝 欧泊 和田白玉 银发晶 黑水晶 彩虹黑曜 金曜石 银曜石 灰月光 黑发晶 金发晶 铜发晶 蜜蜡',
-    '孔雀石 绿松石 翡翠 绿发晶 樱花玛瑙 粉欧泊 粉兔毛 南红玛瑙 紫萤石 紫黄晶 紫锂云母 紫幽灵 海纹石 蓝虎眼 蓝月光 彼得石'
+    '孔雀石 绿松石 翡翠 绿发晶 樱花玛瑙 粉欧泊 粉兔毛 南红玛瑙 紫萤石 紫黄晶 紫锂云母 紫幽灵 海纹石 蓝虎眼 蓝月光 彼得石',
+    '紫祖母晶 绿祖母晶 粉祖母晶 朱砂 喜马拉雅白水晶 斯里兰卡白月光石 和田玉碧玉 和田玉晴水料 锦鲤胶花 _a _b 白幽灵 绿松石 南红玛瑙 strawberry kyanite'
   ];
   const cells = new Map();
   plates.forEach((names,i)=>names.split(' ').forEach((name,j)=>cells.set(name,[i+1,j])));
@@ -862,7 +884,7 @@
       plate=3;
       slot=(c.id==='amethyst'?12:8)+(index%5)-1;
     }
-    const side=[0,.924,.93,.925,.89,.91][plate];
+    const side=[0,.924,.93,.925,.89,.91,.929][plate];
     return {src:platePath(plate),cx:slot%4+.5,cy:Math.floor(slot/4)+.51,side};
   }
   const notes={
@@ -878,73 +900,25 @@
     aventurine:'绿色底子里有细碎的亮点。用白色珠子在两侧留白，绿色更显轻盈。',obsidian:'亮黑色表面会映出周围的光。搭配哑光金属隔片，能减少整串的反光感。',smoky:'透光处偏茶褐，阴影里接近深咖。配琥珀色、浅金色都很自然。',sodalite:'白色纹路穿过深蓝色底子。用白纹石连接深浅两色，呼应石头里的白线。',garnet:'背光时酒红接近黑色，迎光时红色更鲜明。和浅色珠交替，更容易看清色泽。',amazonite:'蓝绿之间夹着细白纹。配奶白色有清爽感，加入茶色会更沉稳。',rhodonite:'粉色与深色脉纹互相穿插。配一两颗黑色珠子，延续石头里的线条。',sunstone:'暖橙色中散落细碎亮片。用小颗作点缀，让闪光集中在一两处。',howlite:'乳白底上的灰色线条适合与黑白色衣物呼应。避免连续使用过多纹路复杂的配石。',strawberry:'细小的红色内含物让浅粉有了颗粒感。用白水晶或粉晶衔接，让色彩慢慢加深。',fluorite:'紫色和绿色常在同一颗里分层。先找出最明显的一条色带，再选同色系的伴石。',kyanite:'蓝色中可见方向感很强的丝状纹理。和月光石搭配，能衬出深浅变化。',peridot:'黄绿色在浅色背景上更明亮，间隔少量茶晶能让绿色显得沉稳。',prehnite:'柔和的浅绿带一点雾感。配白色更清新，配深绿则更有层次。',rhodochrosite:'玫瑰粉与浅色条带相间。挑一颗条纹清楚的放在手链正面，两侧配浅粉。',morganite:'蜜桃色与粉橙色之间过渡轻柔。少量香槟色隔珠可以衬托暖调。',iolite:'深蓝紫色容易在暗处沉下去。用浅色珠交替排列，留出透光的位置。',kunzite:'淡粉紫适合搭配白色和浅灰色。想突出浅紫，可以在旁边加一颗深紫水晶。',
     'red-flower':'留意透明底色里的红色片状纹理。选择一颗形状明显的作为主珠。','yellow-flower':'浅金色纹理像散开的花瓣。用透明配石承接比连续排满更轻盈。','red-tiger':'红棕色光带与暖金色隔片搭配，会有更清晰的明暗节奏。','green-phantom':'透过晶体看层层叠起的绿色轮廓。两旁用通透的珠子才容易看清内部。','red-agate':'红橙色适合少量点缀。搭配茶晶能降低饱和感，搭配白色则更醒目。','blue-lace':'浅蓝和白色波纹相间。搭配颗粒较小的白水晶，给纹路多留一些空间。','white-agate':'用乳白色隔开两种饱和度较高的主石，配色更容易协调。','black-agate':'看黑色与浅色条带之间的对比。与白纹石相配，比纯黑白更有细节。','black-tourmaline':'浓黑色适合用作间隔，让两组浅色珠子之间有一个停顿。'
   });
-  const CRYSTALS = CRYSTALS_BASE.map((crystal) => ({
-    ...crystal,
-    realImage: tile(crystal)?.src || crystal.realImage || REAL_BEAD_BY_ID[crystal.id] || "",
-  }));
-  const CRYSTAL_MAP = new Map(CRYSTALS.map((crystal) => [crystal.id, crystal]));
-  const IMAGE_DATA = window.CRYSTAL_IMAGE_DATA || {};
-
-  function spacerPreviewSvg(spacer) {
-    const { color, dark, light, type } = spacer;
-    let shape = "";
-    if (type === "flower") {
-      shape = `
-        <g>
-          <path d="M20 16h24l-3 27c-1 7-17 7-18 0Z" fill="url(#spacerMetal)" />
-          <ellipse cx="32" cy="16" rx="12" ry="5" fill="${light}" />
-          <ellipse cx="32" cy="43" rx="9" ry="4" fill="${dark}" />
-          <path d="M21 23c4 2 18 2 22 0M24 29c3 1 13 1 16 0M27 35c2 1 8 1 10 0" fill="none" stroke="${light}" stroke-opacity=".55" stroke-width="2" />
-          <circle cx="18" cy="17" r="4" fill="${color}" />
-          <circle cx="46" cy="17" r="4" fill="${color}" />
-        </g>`;
-    } else if (type === "ring") {
-      shape = `<circle cx="32" cy="32" r="20" fill="none" stroke="url(#spacerMetal)" stroke-width="8" /><circle cx="32" cy="32" r="20" fill="none" stroke="${light}" stroke-opacity=".5" stroke-width="2" />`;
-    } else if (type === "pearl") {
-      shape = `<circle cx="32" cy="32" r="22" fill="url(#spacerPearl)" /><ellipse cx="24" cy="23" rx="7" ry="5" fill="#fff" opacity=".62" />`;
-    } else if (type === "star") {
-      shape = `
-        <g>
-          <path d="m32 8 7 15 17 2-12 12 3 17-15-8-15 8 3-17L8 25l17-2Z" fill="url(#spacerMetal)" stroke="${light}" stroke-width="1.5" />
-          <circle cx="32" cy="32" r="4.5" fill="${dark}" opacity=".72" />
-        </g>`;
-    } else if (type === "moon") {
-      shape = `
-        <g>
-          <path d="M42 9c-14 3-22 15-18 28 3 11 14 18 26 16-6 7-16 10-25 6C11 54 5 36 14 22 19 14 30 9 42 9Z" fill="url(#spacerMetal)" />
-          <path d="M20 23c-4 9-1 18 7 23" fill="none" stroke="${light}" stroke-opacity=".65" stroke-width="2" />
-        </g>`;
-    } else if (type === "butterfly") {
-      shape = `
-        <g>
-          <g fill="url(#spacerMetal)" stroke="${light}" stroke-width="1.2">
-            <path d="M29 31C18 17 7 19 8 30c1 9 10 12 21 7Z" />
-            <path d="M35 31c11-14 22-12 21-1-1 9-10 12-21 7Z" />
-            <path d="M29 36C18 48 9 47 10 38c1-8 9-9 19-4Z" />
-            <path d="M35 36c11 12 20 11 19 2-1-8-9-9-19-4Z" />
-            <ellipse cx="32" cy="35" rx="4" ry="12" />
-          </g>
-        </g>`;
-    } else if (type === "cylinder") {
-      shape = `
-        <g>
-          <path d="M18 18h28v28H18Z" fill="url(#spacerMetal)" />
-          <ellipse cx="32" cy="18" rx="14" ry="5" fill="${light}" />
-          <ellipse cx="32" cy="46" rx="14" ry="5" fill="${dark}" />
-          <path d="M20 23h24M20 29h24M20 35h24M20 41h24" stroke="${light}" stroke-opacity=".48" stroke-width="2" />
-        </g>`;
-    } else {
-      shape = `
-        <g>
-          <path d="M10 27h44v15H10Z" fill="url(#spacerMetal)" />
-          <ellipse cx="32" cy="27" rx="22" ry="7" fill="${light}" />
-          <ellipse cx="32" cy="42" rx="22" ry="7" fill="${dark}" />
-          <path d="M13 31h38M13 37h38" stroke="${light}" stroke-opacity=".48" stroke-width="2" />
-        </g>`;
+  const withImages=CRYSTALS_BASE.map(c=>{
+    const name=displayNames[c.name]||c.name;
+    const item={...c,name,searchName:c.name+(name==="锦鲤胶花"?" 锦鲤浇花":"")};
+    if(material[name]){
+      item.meaning=material[name];
+      item.en="圆珠搭配示意 · 品名与产地请以实物凭证为准";
     }
-    const svg = `<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 64 64"><defs><linearGradient id="spacerMetal" x1="10" y1="8" x2="54" y2="56" gradientUnits="userSpaceOnUse"><stop stop-color="${light}"/><stop offset=".5" stop-color="${color}"/><stop offset="1" stop-color="${dark}"/></linearGradient><radialGradient id="spacerPearl" cx="35%" cy="28%" r="72%"><stop stop-color="#fff"/><stop offset=".65" stop-color="${light}"/><stop offset="1" stop-color="${color}"/></radialGradient></defs>${shape}</svg>`;
-    return `data:image/svg+xml,${encodeURIComponent(svg)}`;
-  }
+    item.realImage=tile(item)?.src||c.realImage||REAL_BEAD_BY_ID[c.id]||"";
+    return item;
+  });
+  const CRYSTAL_MAP=new Map(withImages.map(c=>[c.id,c]));
+  const CRYSTALS=withImages.filter(c=>!["红胶花","黄胶花","黄虎眼","红虎眼"].includes(c.searchName))
+    .sort((a,b)=>(commonNames.includes(a.name)?commonNames.indexOf(a.name):99)-(commonNames.includes(b.name)?commonNames.indexOf(b.name):99));
+  const CORE_CRYSTALS=CRYSTALS.filter(c=>commonNames.includes(c.name));
+  const CORE_CRYSTAL_IDS=new Set(CORE_CRYSTALS.map(c=>c.id));
+  const OTHER_CRYSTALS=CRYSTALS.filter(c=>!CORE_CRYSTAL_IDS.has(c.id));
+  const byGroup=group=>group==="spacer"?SPACERS:group==="other"?OTHER_CRYSTALS:CORE_CRYSTALS;
+  const matchesName=(c,q)=>[c.name,c.searchName,c.en,c.emotion,...c.tags].join(" ").toLowerCase().includes(q);
+  const IMAGE_DATA = window.CRYSTAL_IMAGE_DATA || {};
 
   const SPACER_SPECS = [
     { id: "spacer-gold-flower", name: "金色花托", type: "flower", color: "#d2a34a", dark: "#8c641f", light: "#ffe6a5", tags: ["隔珠", "花托"], spacerAspect: 0.82 },
@@ -956,14 +930,14 @@
     { id: "spacer-butterfly", name: "蝴蝶隔珠", type: "butterfly", color: "#c49b53", dark: "#735420", light: "#f7dc9d", tags: ["隔珠", "蝴蝶"], spacerAspect: 1.02 },
     { id: "spacer-cylinder", name: "圆柱隔珠", type: "cylinder", color: "#9faeb5", dark: "#57666f", light: "#edf5f6", tags: ["隔珠", "圆柱"], spacerAspect: 0.76 },
   ];
-  const SPACERS = SPACER_SPECS.map((spacer) => {
-    const preview = spacerPreviewSvg(spacer);
+  const SPACERS = SPACER_SPECS.map((spacer,i) => {
+    const preview = "./assets/metal"+i+".webp";
     return {
       ...spacer,
       preview,
       realImage: preview,
       beadStyle: "spacer",
-      emotion: "隔珠 / 配件",
+      emotion: ["浮雕花瓣","银色做旧","金色滚珠边","黑金滚珠边","玫瑰金色","银色卷纹","雕花双翼","复古银纹"][i],
       size: 6,
     };
   });
@@ -1016,11 +990,6 @@
       advice: "在冲刺之后留十分钟复盘，让下一步更省力。",
     },
   };
-  const CORE_CRYSTAL_IDS = new Set(
-    [...BASE_CRYSTALS, ...EXTRA_CRYSTALS].map((crystal) => crystal.id),
-  );
-  const CORE_CRYSTALS = CRYSTALS.filter((crystal) => CORE_CRYSTAL_IDS.has(crystal.id));
-
   const COLOR_FILTERS = [
     { id: "white", label: "白色系", pattern: /白|冰|月光|珍珠|贝|欧泊|银/ },
     { id: "black", label: "黑色系", pattern: /黑|墨|曜|夜|乌/ },
@@ -1062,7 +1031,7 @@
   }
 
   function colorBucket(crystal) {
-    return firstMatchingBucket(crystal, COLOR_FILTERS);
+    return crystal.name==="锦鲤胶花"||crystal.name==="红虎眼石"?"red":COLOR_FILTERS.find(f=>f.pattern.test(crystal.name))?.id||firstMatchingBucket(crystal, COLOR_FILTERS);
   }
 
   function featureBucket(crystal) {
@@ -1169,17 +1138,18 @@
     },
   };
 
+  const whiteMoonId=CORE_CRYSTALS.find(c=>c.name==="斯里兰卡白月光石").id;
   const SAMPLE_BEADS = [
     { stoneId: "amethyst", size: 8 },
     { stoneId: "amethyst", size: 8 },
-    { stoneId: "howlite", size: 10 },
-    { stoneId: "howlite", size: 8 },
-    { stoneId: "moonstone", size: 6 },
-    { stoneId: "moonstone", size: 8 },
+    { stoneId: "charoite", size: 10 },
+    { stoneId: "charoite", size: 8 },
+    { stoneId: whiteMoonId, size: 6 },
+    { stoneId: whiteMoonId, size: 8 },
     { stoneId: "clear", size: 10 },
     { stoneId: "amethyst", size: 8 },
-    { stoneId: "howlite", size: 6 },
-    { stoneId: "moonstone", size: 8 },
+    { stoneId: "charoite", size: 6 },
+    { stoneId: whiteMoonId, size: 8 },
     { stoneId: "clear", size: 8 },
     { stoneId: "amethyst", size: 12 },
   ];
@@ -1238,7 +1208,7 @@
     if (/超七|钛晶|金发晶|铜发晶|绿幽灵|红纹石|紫锂辉|摩根石|海蓝宝|拉长石|彼得石|阿塞|胶花/.test(name)) {
       return { id: "premium", label: "高阶", color: "#9a6c32" };
     }
-    if (/紫水晶|乌拉圭|巴西紫|粉晶|草莓|石榴|月光|青金|方钠|堇青|绿松|孔雀|发晶|兔毛|幽灵|托帕|碧玺|黄水晶|太阳石/.test(name)) {
+    if (/紫水晶|乌拉圭|巴西紫|粉水?晶|草莓|石榴|月光|青金|方钠|堇青|绿松|孔雀|发晶|兔毛|幽灵|托帕|碧玺|黄水晶|太阳石/.test(name)) {
       return { id: "mid", label: "轻奢", color: "#4f8f8b" };
     }
     return { id: "entry", label: "入门", color: "#788a8b" };
@@ -1561,7 +1531,7 @@
     loadStudio() {
       try {
         const raw = JSON.parse(localStorage.getItem("crystal-studio-v3") || "null");
-        if (Array.isArray(raw) && raw.every((bead) => CRYSTAL_MAP.has(bead.stoneId) && [6, 8, 10, 12].includes(bead.size))) {
+        if (Array.isArray(raw) && raw.every((bead) => beadEntity(bead) && [6, 8, 10, 12].includes(bead.size))) {
           return raw;
         }
       } catch {
@@ -1634,6 +1604,14 @@
         this.renderSizeSelector();
         this.renderWristGuide();
       });
+      document.getElementById("studio-range").onclick=e=>{
+        const tab=e.target.closest("[data-group]");
+        if(!tab)return;
+        this.state.studio.group=tab.dataset.group;
+        this.dom.stoneSearch.value=this.state.studio.search="";
+        this.renderStonePicker();
+        this.dom.stonePicker.scrollTop=0;
+      };
       this.dom.stoneSearch.addEventListener("input", () => {
         this.state.studio.search = this.dom.stoneSearch.value.trim();
         this.renderStonePicker();
@@ -1724,7 +1702,7 @@
       this.dom.beadPickerTabs.addEventListener("click", (event) => {
         const button = event.target.closest("[data-picker-tab]");
         if (!button) return;
-        this.state.studio.picker.tab = button.dataset.pickerTab;
+        Object.assign(this.state.studio.picker,{tab:button.dataset.pickerTab,search:"",color:"all"});
         this.renderBeadPicker();
       });
       this.dom.beadPickerSearch.addEventListener("input", () => {
@@ -1743,6 +1721,9 @@
 
       this.dom.addDetailButton.addEventListener("click", () => {
         this.state.studio.selectedStoneId = this.state.detailId;
+        this.state.studio.group=CORE_CRYSTAL_IDS.has(this.state.detailId)?"stone":"other";
+        this.dom.stoneSearch.value=this.state.studio.search="";
+        this.renderStonePicker();
         this.state.studio.selectedSize = 8;
         this.addBead();
         this.switchView("studio");
@@ -1758,7 +1739,7 @@
       this.dom.libraryScope.addEventListener("click", (event) => {
         const button = event.target.closest("[data-scope]");
         if (!button) return;
-        this.state.library.scope = button.dataset.scope;
+        this.state.library.scope = button.dataset.scope;this.dom.crystalIndex.scrollTop=0;
         this.renderCrystalIndex();
       });
       [this.dom.libraryColorFilter, this.dom.libraryFeatureFilter, this.dom.librarySceneFilter, this.dom.libraryBudgetFilter].forEach(
@@ -1946,9 +1927,11 @@
 
     buildResult() {
       const selected = this.selectedItems();
-      const scoreMap = new Map(CRYSTALS.map((crystal) => [crystal.id, 0.1 + (hashString(crystal.id) % 11) / 100]));
+      const scoreMap = new Map(CORE_CRYSTALS.map((crystal) => [crystal.id, 0.1 + (hashString(crystal.id) % 11) / 100]));
       const addScores = (ids, weights) => {
         ids.forEach((id, index) => {
+          const alternatives={obsidian:"和田玉碧玉",smoky:"红虎眼石",citrine:"黄胶花",aventurine:"绿祖母晶",moonstone:"斯里兰卡白月光石",garnet:"南红玛瑙",sunstone:"锦鲤胶花",labradorite:"白幽灵",rhodonite:"粉祖母晶",sodalite:"蓝晶石",howlite:"喜马拉雅白水晶"};
+          id=CORE_CRYSTALS.find(c=>c.name===alternatives[id])?.id||id;
           scoreMap.set(id, (scoreMap.get(id) || 0) + (weights[index] || weights.at(-1) || 1));
         });
       };
@@ -1959,7 +1942,7 @@
         selected.forEach((item) => addScores(item.ids, [8, 5, 3]));
       }
 
-      const ranked = CRYSTALS.map((crystal) => ({
+      const ranked = CORE_CRYSTALS.map((crystal) => ({
         crystal,
         score: scoreMap.get(crystal.id) || 0,
       })).sort((first, second) => second.score - first.score || first.crystal.id.localeCompare(second.crystal.id));
@@ -2015,7 +1998,7 @@
         });
       });
       return Object.fromEntries(
-        ENERGY_DIMENSIONS.map((dimension) => [dimension.key, Math.round(weighted[dimension.key] / totalWeight)]),
+        ENERGY_DIMENSIONS.map((dimension) => [dimension.key, Math.round(weighted[dimension.key] / (totalWeight||1))]),
       );
     }
 
@@ -2121,6 +2104,9 @@
       this.state.studio.beads = this.state.result.beads.map((bead) => ({ ...bead }));
       this.state.studio.selectedBeadIndex = null;
       this.state.studio.selectedStoneId = this.state.result.primary.id;
+      this.state.studio.group="stone";
+      this.dom.stoneSearch.value=this.state.studio.search="";
+      this.renderStonePicker();
       this.saveStudio();
       this.renderStudio();
       this.switchView("studio");
@@ -2129,11 +2115,18 @@
 
     renderStonePicker() {
       const query = this.state.studio.search.toLowerCase();
-      const visibleCrystals = query
-        ? CRYSTALS.filter((crystal) =>
-            `${crystal.name} ${crystal.en} ${crystal.tags.join(" ")}`.toLowerCase().includes(query),
-          )
-        : CRYSTALS;
+      const s=this.state.studio;
+      const group=s.group||"stone";
+      document.querySelectorAll("#studio-range button").forEach(b=>{
+        b.classList.toggle("is-active",b.dataset.group===group);
+        b.setAttribute("aria-pressed",String(b.dataset.group===group));
+      });
+      this.dom.stoneSearch.placeholder=group==="spacer"?"搜索配珠":"搜索当前分类";
+      const visibleCrystals=byGroup(group).filter(c=>matchesName(c,query));
+      if(!visibleCrystals.some(c=>c.id===s.selectedStoneId))s.selectedStoneId=visibleCrystals[0]?.id;
+      this.dom.addBeadButton.disabled=!visibleCrystals.length;
+      this.dom.addBeadButton.textContent=group==="spacer"?"加入配珠":"加入下一颗";
+      this.renderSizeSelector();
       this.dom.stonePicker.innerHTML = visibleCrystals.length
         ? visibleCrystals.map(
         (crystal) => `
@@ -2146,7 +2139,7 @@
             <span>
               <strong>${escapeHtml(crystal.name)}</strong>
               <small>${escapeHtml(crystal.emotion)}</small>
-              <em class="stone-price">${formatPrice(singleBeadPrice(crystal, 8))}/颗 · ${priceTierForCrystal(crystal).label}</em>
+              <em class="stone-price">${formatPrice(singleBeadPrice(crystal, crystal.size||8))}/颗 · ${crystal.beadStyle==="spacer"?"6 mm":priceTierForCrystal(crystal).label}</em>
             </span>
           </button>
           `,
@@ -2182,12 +2175,14 @@
         button.classList.toggle("is-active", active);
         button.setAttribute("aria-checked", String(active));
       });
-      this.dom.selectedSizeReadout.textContent = `${this.state.studio.selectedSize} mm`;
+      const metal=SPACER_MAP.has(this.state.studio.selectedStoneId);
+      this.dom.sizeSelector.hidden=metal;
+      this.dom.selectedSizeReadout.textContent = (metal?6:this.state.studio.selectedSize)+" mm";
     }
 
     applyLook(i){
       const s=this.state.studio,size=s.selectedSize;
-      const combos=[['charoite','amethyst','amethyst','amethyst','amethyst'],['moonstone','aquamarine','clear','aquamarine','amazonite'],['tiger','smoky','citrine','clear','smoky']];
+      const combos=[['charoite','amethyst','amethyst','amethyst','amethyst'],[whiteMoonId,'aquamarine','clear','aquamarine','amazonite'],['tiger','red-tiger','yellow-flower','clear','tiger']];
       const ids=combos[i],n=Math.round((this.state.wristCm*10+6-(i===0?12:0))/size);
       if(!this.previousLook)this.previousLook=s.beads.map(b=>({...b}));
       s.beads=Array.from({length:n},(_,j)=>({kind:"stone",stoneId:ids[j%ids.length],size}));
@@ -2198,6 +2193,14 @@
     }
 
     addBead() {
+      const spacer=SPACER_MAP.get(this.state.studio.selectedStoneId);
+      if(spacer){
+        const s=this.state.studio;
+        s.beads.push({kind:"spacer",spacerId:spacer.id,size:spacer.size});
+        s.selectedBeadIndex=null;
+        this.saveStudio();this.renderStudio();this.showToast(spacer.name+" 已加入");return;
+      }
+      if(!CRYSTAL_MAP.has(this.state.studio.selectedStoneId))return;
       this.state.studio.beads.push({
         kind: "stone",
         stoneId: this.state.studio.selectedStoneId,
@@ -2336,17 +2339,14 @@
           `${spacer.name} ${spacer.tags.join(" ")}`.toLowerCase().includes(query),
         );
       } else {
-        items = CRYSTALS.filter((crystal) => {
+        items = byGroup(picker.tab).filter((crystal) => {
           if (
             picker.color !== "all" &&
             colorBucket(crystal) !== picker.color
           ) {
             return false;
           }
-          if (!query) return true;
-          return `${crystal.name} ${crystal.en} ${crystal.emotion} ${crystal.tags.join(" ")}`
-            .toLowerCase()
-            .includes(query);
+          return matchesName(crystal,query);
         });
       }
       this.dom.beadPickerGrid.innerHTML = items.length
@@ -2356,7 +2356,7 @@
                 <button
                   class="bead-picker-item"
                   type="button"
-                  data-picker-kind="${picker.tab}"
+                  data-picker-kind="${picker.tab==="spacer"?"spacer":"stone"}"
                   data-picker-id="${item.id}"
                 >
                   ${this.gemThumbMarkup(item)}
@@ -2503,7 +2503,7 @@
       this.state.studio.selectedBeadIndex = insertIndex;
       this.saveStudio();
       this.renderStudio();
-      const crystal = CRYSTAL_MAP.get(source.stoneId);
+      const crystal = beadEntity(source);
       this.showToast(`已在${offset < 0 ? "左侧" : "右侧"}插入一颗${crystal?.name || "珠子"}`);
     }
 
@@ -2579,7 +2579,7 @@
       }
 
       const gapMm = 0.12;
-      const physicalWeights = beads.map((bead) => bead.size + gapMm);
+      const physicalWeights = beads.map(bead => bead.size * (beadEntity(bead)?.type === "disc" ? 0.63 : 1) + gapMm);
       const totalWeight = sum(physicalWeights);
       const naturalRingRadiusMm = totalWeight / (Math.PI * 2);
       const largestBeadMm = Math.max(...beads.map((bead) => bead.size));
@@ -2619,9 +2619,11 @@
       if (crystal.beadStyle === "spacer") {
         context.translate(x,y);context.rotate(angle+Math.PI/2);context.translate(-x,-y);
         const spacerImage = this.realBeadImage(crystal);
-        const spacerHeight = radius * 2.94;
-        const spacerWidth = radius * 128 / ({disc:44,flower:30,cylinder:28,moon:40}[crystal.type] || 47);
-        if (spacerImage) {
+        const spacerWidth=radius*(crystal.type==="disc"?1.32:2.06);
+        const spacerHeight=spacerWidth*(crystal.type==="disc"?1.78:clamp(spacerImage?spacerImage.naturalHeight/spacerImage.naturalWidth:1,.78,1.18));
+        if(spacerImage){
+          context.shadowColor="rgba(46,27,12,.45)";
+          context.shadowBlur=radius*.24; context.shadowOffsetY=radius*.15;
           context.drawImage(
             spacerImage,
             x - spacerWidth * 0.5,
@@ -2819,12 +2821,11 @@
     filteredCrystals() {
       const query = this.state.library.search.toLowerCase();
       return CRYSTALS.filter((crystal) => {
-        if (this.state.library.scope === "featured" && !CORE_CRYSTAL_IDS.has(crystal.id)) {
+        if (this.state.library.scope !== "all" && (this.state.library.scope === "featured") !== CORE_CRYSTAL_IDS.has(crystal.id)) {
           return false;
         }
         if (query) {
-          const haystack = `${crystal.name} ${crystal.en} ${crystal.emotion} ${crystal.meaning} ${crystal.tags.join(" ")}`.toLowerCase();
-          if (!haystack.includes(query)) return false;
+          if (!matchesName(crystal,query)) return false;
         }
         if (this.state.library.color !== "all" && colorBucket(crystal) !== this.state.library.color) {
           return false;
@@ -2847,8 +2848,9 @@
         button.classList.toggle("is-active", button.dataset.scope === this.state.library.scope);
       });
       const crystals = this.filteredCrystals();
+      if(crystals.length&&!crystals.some(c=>c.id===this.state.detailId))this.selectCrystalDetail(crystals[0].id);
       this.dom.libraryResultNote.textContent = `当前显示 ${crystals.length} 种 · ${
-        this.state.library.scope === "featured" ? "核心推荐" : "全部品种"
+        ({featured:"常见款",other:"其他",all:"全部品种"})[this.state.library.scope]
       }`;
       this.dom.crystalIndex.innerHTML = crystals.length
         ? crystals
@@ -2918,7 +2920,7 @@
 
     crystalPairing(crystal) {
       const tags = crystal.tags.slice(0, 2).join("、");
-      const matches = CRYSTALS
+      const matches = CORE_CRYSTALS
         .filter((item) => item.id !== crystal.id && item.tags.some((tag) => crystal.tags.includes(tag)))
         .slice(0, 2)
         .map((item) => item.name);
@@ -3146,7 +3148,7 @@
         (first, second) =>
           this.portraitScore(second, energies) - this.portraitScore(first, energies),
       )[0];
-      const remaining = CRYSTALS.filter((crystal) => crystal.id !== primary.id);
+      const remaining = CORE_CRYSTALS.filter((crystal) => crystal.id !== primary.id);
       const support = [...remaining].sort(
         (first, second) =>
           this.portraitScore(second, energies) - this.portraitScore(first, energies),
@@ -3316,6 +3318,9 @@
         })),
       );
       this.state.studio.selectedStoneId = result.primary.id;
+      this.state.studio.group="stone";
+      this.dom.stoneSearch.value=this.state.studio.search="";
+      this.renderStonePicker();
       this.state.studio.selectedBeadIndex = null;
       this.state.studio.editorOpen = false;
       this.saveStudio();
@@ -3889,47 +3894,7 @@
     }
 
     drawPosterBead(context, x, y, radius, crystal, index) {
-      const gradient = context.createRadialGradient(
-        x - radius * 0.34,
-        y - radius * 0.38,
-        radius * 0.04,
-        x,
-        y,
-        radius * 1.08,
-      );
-      gradient.addColorStop(0, "#ffffff");
-      gradient.addColorStop(0.14, crystal.light);
-      gradient.addColorStop(0.48, crystal.color);
-      gradient.addColorStop(1, crystal.dark);
-      context.fillStyle = gradient;
-      context.beginPath();
-      context.arc(x, y, radius, 0, Math.PI * 2);
-      context.fill();
-      context.strokeStyle = "rgba(255, 255, 255, 0.44)";
-      context.lineWidth = Math.max(1, radius * 0.05);
-      context.beginPath();
-      context.arc(x, y, radius * 0.96, 0, Math.PI * 2);
-      context.stroke();
-      context.fillStyle = "rgba(255, 255, 255, 0.72)";
-      context.beginPath();
-      context.ellipse(
-        x - radius * 0.3,
-        y - radius * 0.38,
-        radius * 0.16,
-        radius * 0.1,
-        -0.5,
-        0,
-        Math.PI * 2,
-      );
-      context.fill();
-      if (index % 3 === 0) {
-        context.strokeStyle = "rgba(255, 255, 255, 0.36)";
-        context.lineWidth = Math.max(1, radius * 0.045);
-        context.beginPath();
-        context.moveTo(x - radius * 0.72, y + radius * 0.12);
-        context.quadraticCurveTo(x, y - radius * 0.16, x + radius * 0.72, y + radius * 0.08);
-        context.stroke();
-      }
+      this.drawBead(context,x,y,radius,crystal,index,false);
     }
 
     roundRect(context, x, y, width, height, radius) {

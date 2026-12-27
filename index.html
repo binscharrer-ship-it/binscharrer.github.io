@@ -17,7 +17,7 @@
     <link rel="icon" href="./assets/characters/blue-snow-girl-icon.webp" type="image/webp" />
     <link rel="apple-touch-icon" href="./assets/characters/blue-snow-girl-icon.png" />
     <link rel="preload" as="image" href="./assets/jade0.webp" />
-    <link rel="stylesheet" href="./styles.css?v=jade-v2" />
+    <link rel="stylesheet" href="./styles.css?v=collection-v3" />
   </head>
   <body class="access-locked">
     <svg class="svg-defs" aria-hidden="true">
@@ -337,6 +337,9 @@
                 <p class="wrist-result" id="wrist-result"></p>
               </div>
 
+              <div class="library-scope" id="studio-range" role="group" aria-label="串珠分类">
+                <button type="button" data-group="stone">常见款</button><button type="button" data-group="other">其他</button><button type="button" data-group="spacer">配珠</button>
+              </div>
               <div class="stone-picker" id="stone-picker"></div>
 
               <div class="picker-foot">
@@ -373,7 +376,7 @@
                 </div>
               </div>
 
-              <div class="inspirations"><span>试一组配色</span><button data-look="0">紫藤</button><button data-look="1">海盐</button><button data-look="2">琥珀光</button><button id="restore-look" hidden>撤销</button></div><p class="render-note">圆珠为 AI 效果示意，纹理与色泽以实物为准。</p><div class="composition-stats" id="composition-stats"></div>
+              <div class="inspirations"><span>试一组配色</span><button data-look="0">紫藤</button><button data-look="1">海盐</button><button data-look="2">琥珀光</button><button id="restore-look" hidden>撤销</button></div><p class="render-note">圆珠和配珠为 AI 效果示意，材质、产地与色泽以实物信息为准。</p><div class="composition-stats" id="composition-stats"></div>
               <div class="bracelet-price-bar">
                 <div>
                   <span>实时参考价格</span>
@@ -465,8 +468,8 @@
                   <input id="library-search" type="search" placeholder="搜索名称、情绪或特征" autocomplete="off" />
                 </label>
                 <div class="library-scope" id="library-scope" role="group" aria-label="图鉴范围">
-                  <button class="is-active" type="button" data-scope="featured">核心推荐</button>
-                  <button type="button" data-scope="all">全部品种</button>
+                  <button class="is-active" type="button" data-scope="featured">常见款</button>
+                  <button type="button" data-scope="other">其他</button><button type="button" data-scope="all">全部</button>
                 </div>
                 <div class="library-filters">
                   <label>
@@ -746,8 +749,8 @@
           <button class="text-action" type="button" id="close-bead-picker">关闭</button>
         </div>
         <div class="bead-picker-tabs" id="bead-picker-tabs" role="tablist" aria-label="选择珠子分类">
-          <button class="is-active" type="button" data-picker-tab="stone">水晶珠</button>
-          <button type="button" data-picker-tab="spacer">隔珠</button>
+          <button class="is-active" type="button" data-picker-tab="stone">常见款</button><button type="button" data-picker-tab="other">其他</button>
+          <button type="button" data-picker-tab="spacer">配珠</button>
         </div>
         <div class="bead-picker-toolbar" id="bead-picker-toolbar">
           <input id="bead-picker-search" type="search" placeholder="搜索水晶名称或情绪" autocomplete="off" />
@@ -765,7 +768,7 @@
     <script src="./assets/beads/generated-all/manifest.js" defer></script>
     <script src="./assets/beads/core-gallery/manifest.js" defer></script>
     <script src="./assets/data/store-products.js" defer></script>
-    <script src="./app.js?v=jade-v2" defer></script>
+    <script src="./app.js?v=collection-v3" defer></script>
   </body>
 </html>
 
