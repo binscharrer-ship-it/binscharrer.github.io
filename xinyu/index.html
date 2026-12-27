@@ -1,0 +1,660 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1"><title>心屿 · 人生模拟器</title>
+<style>.reading #world{background-image:url(scenes.webp)}
+*{box-sizing:border-box}body{margin:0;background:#081328;color:#fff9ed;font:15px "Microsoft YaHei",sans-serif;--gold:#ffdfa8;--edge:6vw}button{background:none;color:inherit;border:0;cursor:pointer;font:inherit;padding:0;transition:.25s}button:hover{color:var(--gold);transform:translateY(-2px)}svg{width:21px;height:21px;vertical-align:middle;fill:none;stroke:currentColor;stroke-width:1.65;stroke-linecap:round;stroke-linejoin:round}#world,#shade,canvas{position:fixed;inset:0;pointer-events:none}#world{inset:-2%;background:center/cover url(cover.webp);transition:transform .8s ease-out,filter .7s}#shade{background:linear-gradient(90deg,#041026cf,transparent 59%),linear-gradient(#06102866,transparent 20%,transparent 54%,#051128f7 99%)}header,main,footer{position:relative}header,nav,.row,.tools,.brand,.actions,.strip,.meta{display:flex;align-items:center}header,.row{justify-content:space-between}header{padding:0 4.5vw;height:11vh;min-height:68px}nav{gap:3vw;position:absolute;left:50%;transform:translateX(-50%);white-space:nowrap}nav button{opacity:.76;letter-spacing:2px;padding:12px 0}nav .on{opacity:1;color:var(--gold);position:relative}nav .on:after{content:'';position:absolute;bottom:0;left:30%;width:40%;height:2px;background:var(--gold)}.brand{font:bold 25px SimSun,serif;gap:10px;letter-spacing:4px}.brand svg{width:39px;height:39px;color:var(--gold)}.tools,.actions,.meta{gap:16px}.circle{width:44px;height:44px;border:1px solid #fff6;border-radius:50%;display:inline-grid;place-items:center;background:#10203836;backdrop-filter:blur(12px)}.saved svg{fill:var(--gold);color:var(--gold)}
+main{padding:0 var(--edge);height:60vh;display:flex;flex-direction:column;justify-content:center;align-items:flex-start}h1,h2,h3,p{margin:0}h1,h2,h3,.serif{font-family:"STSong","SimSun",serif}h1{font:normal clamp(64px,7.7vw,136px)/1 Georgia;letter-spacing:4px}h1 small{font:normal clamp(21px,2vw,38px) SimSun;letter-spacing:6px;margin-left:18px}h2{font-size:clamp(30px,3.3vw,65px);letter-spacing:.13em;margin:1.5vh 0 2vh}.meta{color:var(--gold);font:14px Georgia;letter-spacing:3px;margin-bottom:2vh}.meta:before{content:'';width:39px;height:1px;background:currentColor}p{line-height:1.95;font-size:clamp(15px,1.18vw,22px);letter-spacing:1px;text-shadow:0 1px 6px #071328}main p{max-width:32em}.actions{margin-top:4vh}.primary,.secondary{display:inline-flex;align-items:center;justify-content:center;gap:12px;padding:0 30px;height:54px;border-radius:30px;letter-spacing:2px;background:linear-gradient(110deg,#fff0cd,#ffce94);color:#382923;font-weight:bold;box-shadow:0 6px 26px #ffad6633}.primary:hover{color:#170e09;filter:brightness(1.08)}.actions .circle{height:53px;width:53px}.secondary{border:1px solid #fff7;background:#13223988;color:white;box-shadow:none;font-weight:400}
+footer{padding:0 var(--edge) 3vh}.row{margin-bottom:2vh}.row strong{font-size:19px;letter-spacing:3px;font-weight:500}.row span{font:14px Georgia;color:#fff9;letter-spacing:2px;margin-left:15px}.row .circle{width:34px;height:34px;margin-left:9px}.strip{gap:1.1vw;overflow:auto;scrollbar-width:none;padding:5px 3px 10px;scroll-snap-type:x proximity}.card{flex:0 0 calc((100% - 6.6vw)/7);height:clamp(105px,16.8vh,245px);position:relative;overflow:hidden;border-radius:14px;isolation:isolate;scroll-snap-align:start;text-align:left;box-shadow:inset 0 0 0 1px #ffffff33}.face{background:none;background-size:403% 403%;background-position:var(--x) var(--y);display:block;aspect-ratio:1}.card .face{position:absolute;width:100%;top:50%;transform:translateY(-50%);min-height:100%;z-index:-2}.card:after{content:'';position:absolute;inset:0;background:linear-gradient(transparent 35%,#050c20de);z-index:-1}.card b{position:absolute;bottom:12px;left:13px;font: bold 21px Georgia;letter-spacing:1px}.card small{display:block;font:12px "Microsoft YaHei";margin-top:4px;letter-spacing:2px}.active{outline:2px solid var(--gold);outline-offset:1px}.active:before{content:'✦';position:absolute;top:8px;right:9px;color:var(--gold);text-shadow:0 1px 5px #321}.grid{display:grid;grid-template-columns:repeat(4,1fr);gap:20px;width:100%}.grid .card{height:auto;aspect-ratio:1.38}.library #shade{background:#051126df;backdrop-filter:blur(18px)}.library main,.reading main{height:auto;display:block;padding-bottom:50px}.library main{max-width:1190px;margin:auto}.library p{max-width:100%;font-size:14px;color:#d0d4df;margin-bottom:22px}.reading #shade{background:linear-gradient(#05102688,transparent 26%,#04102580 46%,#040c1afa 92%)}.reading main{min-height:89svh;display:flex;justify-content:flex-end;align-items:center}.scene{width:min(880px,100%);padding:28px 36px;background:#09152abb;backdrop-filter:blur(20px);border:1px solid #ffe5bd44;border-radius:22px}.scene .face{width:58px;border-radius:50%;border:2px solid var(--gold)}.scene h3{font-size:24px}.scene p{font-size:19px;max-width:none;margin:18px 0}.scene .actions{margin-top:20px;justify-content:flex-end;flex-wrap:wrap}.scene .meta{margin:0}.back{margin-right:auto}.fade{animation:show .55s ease-out}@keyframes show{from{opacity:0;transform:translateY(9px)}}.scene .primary,.scene .secondary{font-size:14px;height:46px;padding:0 20px}.scene em{font-style:normal;color:var(--gold)}.progress{display:flex;gap:6px;margin-bottom:24px}.progress i{height:3px;background:#fff3;flex:1}.progress .lit{background:var(--gold)}
+@media(max-aspect-ratio:13/10){.card{flex-basis:calc((100% - 4.4vw)/5)}#world{background-position:63% center}.grid{grid-template-columns:repeat(3,1fr)}}
+@media(max-width:760px){header{height:74px}.brand{font-size:18px;letter-spacing:1px;gap:4px}.brand svg{width:27px}.tools{gap:5px}.tools .circle{width:33px;height:33px}nav{gap:12px}nav button{font-size:12px;letter-spacing:0}.tools button:last-child{display:none}main{height:calc(100svh - 283px);min-height:385px;justify-content:flex-end;padding-bottom:32px}h1{font-size:63px}h1 small{font-size:21px}h2{font-size:29px}.meta{font-size:12px}.actions{margin-top:20px;gap:10px}.primary,.actions .circle{height:47px}.actions .circle{width:47px}.card{flex-basis:31%;height:122px}.strip{gap:12px}.row{margin-bottom:10px}.row strong{font-size:16px}.grid{grid-template-columns:repeat(2,1fr);gap:13px}.grid .card{aspect-ratio:1}.scene{padding:20px}.scene p{font-size:16px}.scene .actions{display:grid;grid-template-columns:1fr}.scene h3{font-size:20px}.scene .meta{letter-spacing:1px}.reading main{min-height:calc(100svh - 74px);padding-bottom:18px}.reading nav{left:48%}#shade{background:linear-gradient(#07142c88,transparent 24%,#07142cab 55%,#07142cf5 95%)}#world{background-position:59% center}main p{font-size:14px;max-width:80%}.reading main p{max-width:100%}}
+@media(prefers-reduced-motion:reduce){*{transition:none!important;animation:none!important}}
+</style><style>.face,.actor,.meet #world{background-size:201% 201%;background-position:var(--u) var(--v)}
+.meet{overflow-x:hidden;--size:min(107svh,78vw);--gold:#faddae;background:#151323}
+.meet #world{inset:-6%;filter:blur(36px) brightness(.54)!important}
+.meet #shade{background:linear-gradient(90deg,#111022d9,transparent 82%)}
+.meet main{position:static;height:calc(100svh - 11vh - 142px);min-height:488px;padding-left:8vw}
+.meet header{z-index:5;background:linear-gradient(#10102188,transparent)}
+.actor{position:fixed;width:var(--size);height:var(--size);top:max(0px,calc((100svh - var(--size))*.45));left:calc(68% - var(--size)/2);mask-image:linear-gradient(90deg,transparent,#000 25%,#000 83%,transparent),linear-gradient(transparent,#000 5%,#000 68%,transparent 99%);mask-composite:intersect;transition:translate .6s;translate:var(--dx,0) var(--dy,0)}
+.spot{position:absolute;left:29%;width:42%;border-radius:48%;transform:none!important}
+.s0{top:3%;height:19%}.s1{top:22%;height:23%}.s2{top:47%;height:22%;width:72%;left:14%}
+.ring{position:fixed;width:15px;height:15px;translate:-50% -50%;border-radius:50%;border:1px solid #fff4cb;box-shadow:0 0 11px #ffe895;animation:ripple .75s forwards;pointer-events:none}
+@keyframes ripple{to{scale:5;opacity:0}}
+.intro{position:relative;width:min(38vw,525px);z-index:2;text-shadow:0 2px 15px #150f26aa}
+.intro h1{font:normal clamp(48px,5.15vw,90px)/1.15 SimSun,serif;letter-spacing:.15em}
+.intro .meta{font:16px Georgia,serif;margin-bottom:14px}
+.bio{letter-spacing:2px;margin:15px 0 0;color:#f7e6d6;font-size:15px}
+#talk{margin:4vh 0 3vh;padding-top:2.6vh;border-top:1px solid #ffe9ce4d}
+#talk small{color:var(--gold);letter-spacing:2px}
+#talk p{font-size:clamp(18px,1.46vw,26px);min-height:3.6em;line-height:1.8;font-family:SimSun,serif;font-weight:600}
+.answers{display:flex;flex-direction:column;align-items:stretch;gap:11px;margin-top:2.6vh;max-width:400px}
+.answers button{display:flex;align-items:center;justify-content:space-between;padding:14px 20px;border-radius:9px;border:1px solid #fff4;background:linear-gradient(105deg,#fff2,#fff1);letter-spacing:2px;backdrop-filter:blur(15px)}
+.answers button:hover{border-color:var(--gold);background:#ffe1b527;translate:4px}
+.answers svg{height:16px;color:var(--gold)}.links{display:flex;gap:22px;align-items:center;font-size:14px;letter-spacing:1px;color:var(--gold)}.links button+button{border-left:1px solid #fff4;padding-left:22px}.links svg{margin-right:5px}
+.hint{position:fixed;left:68%;translate:-50% 0;bottom:151px;font-size:13px;letter-spacing:2px;color:#fff5e3;text-shadow:0 2px 6px #000;background:#14132966;padding:10px 18px;border-radius:30px;backdrop-filter:blur(12px)}
+.meet footer{display:flex;align-items:center;gap:22px;justify-content:center;height:142px;background:linear-gradient(transparent,#101022ee);padding-bottom:12px}
+.rail{display:flex;overflow-x:auto;position:relative;scrollbar-width:none;gap:clamp(10px,1.5vw,25px);padding:7px;max-width:1060px}
+.mini{flex:none;display:grid;justify-items:center;gap:9px;font-size:13px;color:#eee3dd;letter-spacing:2px}.mini i{width:clamp(49px,4.4vw,74px);border-radius:50%;border:2px solid #fff3;opacity:.82}
+.chosen{color:var(--gold)}.chosen i,.mini:hover i{opacity:1;outline:2px solid var(--gold);outline-offset:3px}
+.meet footer .circle{flex:none}.library .card .face{top:0;transform:none}.library .card b{text-shadow:0 2px 5px #000}
+@media(max-width:960px) and (min-width:761px){.meet{--size:82vw}.intro{width:41vw}.hint{bottom:160px;white-space:nowrap}.actor{top:6vh}}
+@media(max-width:760px),(max-aspect-ratio:4/5){
+.meet{--size:min(119vw,82svh)}.meet header{height:66px;min-height:60px}
+.actor{position:absolute;left:calc(50% - var(--size)/2);top:0;mask-image:linear-gradient(black 45%,transparent 97%)}
+.meet main{height:auto;min-height:calc(100svh - 164px);justify-content:flex-end;padding:calc(var(--size)*.52) 6vw 12px}
+.intro{width:100%;padding:14px 0 0}.intro:before{content:'';position:absolute;inset:-60px -6vw -16px;z-index:-1;background:linear-gradient(transparent,#121123c9 26%,#121123fa)}
+.intro .meta{font-size:12px;margin-bottom:6px}.intro h1{font-size:36px}.bio{font-size:12px;margin-top:5px}.intro .circle{width:35px;height:35px}
+#talk{padding:0;margin:15px 0;border:0}#talk p{font-size:17px;max-width:none;line-height:1.6;min-height:3.2em}.answers{max-width:none;gap:7px;margin-top:10px}.answers button{font-size:14px;padding:10px 14px}
+.hint{position:absolute;left:auto;right:4vw;bottom:auto;translate:none;top:calc(var(--size)*.52 + 69px);font-size:10px;letter-spacing:0;padding:7px;z-index:3}.hint svg{width:15px}
+.meet footer{height:98px;gap:10px;padding:0 4vw 6px;background:#121123}.meet footer .circle{width:29px;height:29px}.mini{font-size:11px}.links{font-size:13px;gap:12px}.links button+button{padding-left:12px}
+}
+@media(max-height:700px) and (min-width:761px){.hint{bottom:100px}.meet main{height:auto;min-height:445px}.meet footer{height:108px}#talk{margin:14px 0;padding-top:12px}.answers{margin-top:10px}.answers button{padding:10px 15px}}
+@media(prefers-reduced-motion:reduce){.ring{display:none}}
+body.meet[data-group="0"] .actor,body.meet[data-group="0"] #world,.face[data-group="0"]{background-image:url(people0.webp)}
+body.meet[data-group="1"] .actor,body.meet[data-group="1"] #world,.face[data-group="1"]{background-image:url(people1.webp)}
+body.meet[data-group="2"] .actor,body.meet[data-group="2"] #world,.face[data-group="2"]{background-image:url(people2.webp)}
+body.meet[data-group="3"] .actor,body.meet[data-group="3"] #world,.face[data-group="3"]{background-image:url(people3.webp)}
+body.meet[data-group="intp"] .actor,body.meet[data-group="intp"] #world,.face[data-group="intp"]{background-image:url(intp.webp);background-size:cover;background-position:center}
+</style>
+<div id="world"></div><div id="shade"></div><canvas></canvas><header></header><main></main><footer></footer>
+<script>const echoes=`她还记得那把总往她那边歪的伞。|这回她带了两个热豆包，还在其中一个上插了蜡烛。
+我在回信的落款处，画了一对兔耳朵。|我把那封回信大声念给了整条街听。
+小禾又替我接住了忘掉的那一句。|第一排的小禾抬起手，我认出了她给我的起拍。
+我们约好，第一站去找一朵夜来香。|她画的第一条线，恰好又绕回那座剧院。
+我还留着第一张图，上面一道红线，是我差点堵住的航道。|船工的孙子从驾驶室里探出头，朝我挥了挥帽子。
+他想了想，说还得再找一只钟。|他拉来一把椅子，请我站到跟他一样高的地方。
+路灯下，一辆晚归的车稳稳停进了球场旁的车位。|小路上，夜班回来的邻居朝我举起了早饭袋子。
+我拿起笔，替最不赞成的那张便签补了一条理由。|有人提议把讨论延长到二十分钟，旁边补了一句，“考试周除外。”
+我在下面写了两个时间，预计到家和实际到家。|到家后我数了一遍群里的回复，一个也没少。
+那对双胞胎又给我写了两张卡片。|桌边还摆着两盘点心，一盘甜的，一盘咸的。
+最先开张的，依旧是那排铺在地上的小摊。|礼堂的老管理员给我留了个靠门的座位。
+快门响之前，我听到她熟悉的倒数声。|纪念册最后一页，她给我们俩留了一整面。
+她把修好的线绕得整整齐齐，贴上了日期。|她把小音箱也接上了，招呼全家靠近点听。
+四点钟，那个替我按住画角的人也来了。|风穿过枝叶，声音像极了当年那张剪开的画纸。
+这次我先请教他，转弯时怎样把速度降下来。|孩子说他也看见了那股回流，比我早了半分钟。
+谢幕时，全场又踩起了我十六岁那年的拍子。|那只老兔子从森林里跳出来，朝我鞠了一躬。`.split('\n').map(x=>x.split('|'))
+</script><script>const stories=`INFJ|提倡者|听见沉默的人|很小的时候，我就学会了听懂大人没说出口的话。|我能从钥匙转动的声音里，猜出妈妈今天过得好不好。那晚我把成绩单折成飞机，藏在饭桌底下。妈妈摸摸我的头，说我真懂事。|同桌第三次说“没事”。我知道她在等一封回信。可今天是我的生日，我也想有人记得。放学铃响了，我决定……|把伞往她那边挪一点|告诉她今天是我的生日|那天我们走了很远。后来她说，最让她安心的是我一路都没追问。|她愣了一下，拉我去买了两个热豆包。我们就着路灯许了愿。|二十七岁，我在深夜电台接到一个电话。对方一直没开口。我陪她听完一场雨，下班时也拨出了一个号码。|六十岁那年，我收到一架纸飞机。展开是老同桌的字，“今天换我来听。”|我终于肯把那份留给别人的温柔，也留一份给自己。
+INFP|调停者|月亮的收信人|我给月亮写过很多信，直到有一天，真的收到了回音。|搬家那天，爸爸说旧屋没人住了。我怕它孤单，给它写了封信，塞进踢脚线的缝隙。|老师要把我的信念给全班听。后排有人笑，说房子又没长耳朵。我把信攥出了汗。|用笔名投稿|请老师让我自己读|校刊出来后，信箱里多了一张画，房子长着两只兔耳朵。|读到一半我抬头，那个笑得最大声的男孩也在擦眼睛。|后来我给搬家的孩子画绘本。编辑想删掉房子流泪的那页，我试着讲起自己的那次告别。那页留下了。|头发白了以后，我回到旧街。新房主递来一封泛黄的信，信封背面有一行稚嫩的字，“我替你照顾它。”|我珍惜那些说不清用途，却让人舍不得丢掉的东西。
+ENFJ|主人公|合唱团的最后一排|我听见人群里，有一个声音在悄悄跟唱。|小时候我唱歌跑调，哥哥总把旋律降下来，降到我够得着的地方。我们在厨房开了无数场演唱会。|合唱比赛前，最后一排的小禾申请退出。她说每次独唱时，腿都会发抖。明天就要交名单了。|邀请她和我合唱|问她想站在哪里|我也紧张得忘了词。她接住了那一句，我们笑着唱完最后一段。|她选了指挥台。原来她早就把每个人的拍子记在了心里。|带第一届学生时，我替每个人定好了目标。直到有人问，“老师，你知道我喜欢什么吗？”我把计划表翻到了空白面。|退休演出那天，台下坐着当年的学生。我一开口又跑了调，几十个人一起把旋律降了下来。|我喜欢看见一个人找到自己的声音，也愿意跟着他换个调。
+ENFP|竞选者|下一站去哪里|一张坐过站的车票，让我迷上了未知的下一站。|跟外婆坐错公交，我们在终点站遇见一片向日葵。她撕下车票的一角，说这是探险家的勋章。|毕业前我发起一场小镇寻宝，约好的伙伴却只来了一个。雨越下越大，地图上的墨开始晕开。|请路人出一道谜题|顺着晕开的线走|卖花的阿姨让我们找一株会报时的花。我们在她门口等到夜来香开。|蓝线通往废旧剧院。守门人让我们看了一整箱没放过的电影海报。|我做起旅行专栏，开了十几个头却没写完。那位唯一赴约的朋友发来一条消息，“我还等着看结局呢。”那晚我写到了天亮。|七十岁，我把第一张车票贴进新本子。孙女问终点在哪儿，我把笔递给她。|好奇心带我出发，和人许下的约定让我把故事讲完。
+INTJ|建筑师|十年后的那座桥|每次渡船停航，我都会在纸上多画一座桥。|河对岸是爷爷家。大雾一起，渡船就停。我在饭桌上拿筷子搭桥，妈妈收碗时，总得先绕开一条河。|模型赛前一晚，桥在第三次承重时断了。队友说照着往届冠军做还能赶上。我盯着裂口看了很久。|重新计算跨度|找船工看看图纸|我把桥墩错开半格，模型撑过了测试，却挡住了船道。|船工指着图纸说，“涨水的时候，你得给船留点头顶的地方。”|十年后，评审问我为什么要多绕两百米。我展开沿河十年的水位图，又摊开一张手绘的渔船航线。|第一场大雾里，我拄着拐杖走过桥。桥下船灯一盏盏亮起，没有一盏需要绕路。|我习惯先看很远，再一步步把那个未来搬到眼前。
+INTP|逻辑学家|钟为什么慢了七秒|家里有两只钟，谁也说服不了谁。|每天吃早饭，厨房的钟都比客厅慢七秒。爸爸把它们调到一样，我却觉得最有趣的部分被拿走了。|科学课上，老师说实验结束了。可我的记录里，只有下雨的日子两只钟才会同步。|借一只钟做对照|邀请质疑我的同学复测|第三只钟走得最准，直到我把它也挂到了厨房那面墙上。|同学发现我每次读数都站在不同的位置。我们交换了房间。|研究室里，我花了半年推翻自己的猜想。发报告前，我把最漂亮的那张图删了，换成一页谁都能重复的步骤。|搬家时我又找到那两只钟。外孙问哪只准，我腾出厨房的桌子，“你打算怎么试？”|比起赶快得到答案，我更喜欢找到一个能验证的好问题。
+ENTJ|指挥官|把空地变成球场|那块荒地上，最早出现的是我画的一条白线。|大孩子说小区没地方踢球。我捡来两块砖当球门，挨家敲门，凑够了两支三人队。|空地要改停车场。我们只有一周准备居民提案，第一次开会却吵了两个小时。|先做预算和工期表|请反对的人带我走一圈|账算清了，邻居却问，“晚班回来的车停哪儿？”|走到第三栋楼，我才发现那条小路是夜班工人回家的近道。|后来我负责社区改造。图纸上同时有球场、停车位和一条亮灯的小路。开工前，我让最爱挑错的人主持最后一次讨论。|许多年后，孩子们把球门挪了九十度。我刚想指挥，发现新方向正好避开夕阳。|我仍然喜欢促成一件大事，也学会让别人改变我的方案。
+ENTP|辩论家|假如校规反过来|一句“为什么必须这样”，让我当上了第一任反方。|家里规定最后吃完的人洗碗。我问做饭最晚坐下的人怎么办。那天我们第一次全家抽签。|学校规定图书馆严禁交谈。辩论队没地方练习，我提议在馆里办一场关于安静的辩论。馆长挑了挑眉。|邀请馆长做反方|试办十分钟讨论区|馆长站上台，第一句话竟是支持我。我只好临时替想安静的人找理由。|计时器一响，隔壁桌递来纸条，“你们争的是自由，我明天要考试。”|设计公共空间时，我把争论画成两张平面图，搭起可移动的隔墙。第一批读者又想出了第三种摆法。|重回母校，我读到讨论室门上的新规，“每学期允许试改一次。”下面已经贴满便签。|我享受观点碰撞，更喜欢看一个新点子经受住现实的追问。
+ISTJ|物流师|雪天的时刻表|在我家，答应几点回来，就是一句郑重的承诺。|爸爸开末班车。雪再大，我也会在他到站前五分钟把汤热好。墙上的日历记满了到站时间。|大雪封路，班车迟迟没来。等车的同学越来越急，站牌上只有一张褪色的旧时刻表。|逐个打电话确认班次|按住址登记候车的人|第四通电话终于接通。调度员教我把确认过的时间和估计时间分开写。|清点到最后，我发现低年级还有两个孩子在另一个站台。|接手车站调度后，我坚持交班时再核一遍候车室。有个雪夜，我们因此接到了睡在长椅上的小乘客。|退休那天，新人把手写的交班簿交给我。末页写着，“师傅，到家报个平安。”|我把在乎放进一件件能做到的小事里。
+ISFJ|守卫者|多留一只碗|外婆家的饭桌上，总比家里的人多一只碗。|隔壁阿姨下夜班，外婆就留碗热粥。我负责把葱花另外装好，她不爱吃葱。|运动会后，我给全班分点心。新同学把自己那份塞进书包，小声问还能不能再拿一份。|悄悄包好两份|问她喜欢什么口味|第二天，两张小小的感谢卡压在我桌上，落款是一对双胞胎。|她说妹妹爱咸的，自己爱甜的。我头一回听她这么开心地说起家。|后来我开了小食堂，记得几十个人的口味，却常常忘记自己吃午饭。一个中午，大家把我按在桌边。|关店那天，老客人各带了一道菜。正中摆着一碗没有香菜的面。原来他们也记得。|我在细节里认出爱，也终于学会安心收下它。
+ESTJ|总经理|开幕前的四十分钟|当所有人都在问怎么办，我拿起了那支粉笔。|家里开杂货铺。我够不着货架，就给纸箱编号。第一次有人照着我的本子找到了盐，我高兴了一整天。|义卖会开场前，雨水灌进操场。二十个摊主挤在门口，大家同时喊我的名字。|召集组长分区搬运|先敲开礼堂的门|摊位十分钟就搬完了，可门太窄。我们拆下一半桌腿，席地开市。|管理员递来钥匙和消防通道图。我们沿着墙摆出一条弯弯的集市。|多年后筹办市集，我排好了每个人的班，却收到一张全员签名的请假条。大家要给我放半天假。|第一次以游客身份逛市集，我看到入口的值班表上，自己的名字被填进了“试吃员”。|把事情安排妥当，也包括给别人留出接手的机会。
+ESFJ|执政官|合照里空着的位置|我总能一眼看出，一张合照里少了谁。|每逢家宴我都负责摆名牌。叔叔离家那年，我还是把他的名字摆在了靠窗的位置。|毕业合照洗出来了，掌镜的小夏没在里面。她笑着说自己不上相，手却一直摩挲着照片边缘。|请大家再拍一张|约她一起做纪念册|这次我们用了定时器。快门响起时，小夏刚好扑进人群。|她把自己的自拍贴在扉页，底下写着，“这就是拍下你们的人。”|组织同学会时，我又习惯性替大家排座位。小夏拉住我，“你想坐谁旁边？”我竟然想了好一会儿。|五十年后的合照里，我和小夏挤在正中间。桌上的名牌全被翻过来，写满了彼此的小名。|我喜欢把人聚在一起，这张桌上也有我自己的位置。
+ISTP|鉴赏家|收音机里的海|一把小螺丝刀，让我听到了几百公里外的海浪。|收音机掉下桌子，从此只剩沙沙声。我拆开后盖，按住一根松动的线，屋子里忽然响起了汽笛。|校园广播突然没声了，台上的朋友还在念稿。我钻进桌底，只剩一首歌的时间。|沿信号线逐段排查|换上随身的小音箱|换好备用线时，朋友刚好念到我的名字。|小音箱只够前排听。后排的人自发往前坐，讲台变成了围坐的小岛。|我在港口修设备。一个学徒问我为什么一听就知道哪里坏了。我递给他耳机，让他先听一台完好的机器。|老收音机又坏了。这回我坐在一旁，等孙女自己找到那根松动的线。汽笛响时，我们一起抬头。|有些道理，我要亲手摸过才懂。
+ISFP|探险家|给风取一种颜色|有一年夏天，我把风画成了绿色。|妈妈晒床单，我躲在后面看树影游动。那是我的第一块银幕，放的是一场永远追不上的风。|美术老师要我们画家乡。我的纸上只有一块绿。有人问，“你的房子和街道呢？”|把画带到树下|剪开画纸让风穿过|阳光透过树冠，整条街的影子落在纸上。那位同学替我按住了画角。|纸条轻轻颤动，教室安静下来。老师关掉了吊扇，打开了窗。|接到老街壁画邀约，我在墙前坐了三天。最后我只涂了底色，把最好的地方留给下午四点的树影。|老树长过了屋顶。孩子牵我去看墙上新添的鸟巢，说那幅画今天又变了。|我愿意跟着自己的感受走，给转瞬即逝的美留个位置。
+ESTP|企业家|浪头来的时候|第一次下场前，我在岸上想好了一百种赢法。|海边长大的孩子都比谁的纸船快。我从来等不及胶水干，船一沉就卷起裤腿蹚水去捞。|模型船决赛，风向突然反了。离开赛只有两分钟，队友还在翻说明书。|立刻调转帆角|去看前一组的水迹|船一下蹿到了前面，过弯却打起了转。我第一次知道快也有代价。|内圈有一股回流。我们贴外线走，在终点前赶上了领头的船。|后来我经营帆船体验馆。最兴奋的客人总想第一个出发，我让他们先陪我在码头看一分钟水面。|七十岁生日，我又参加纸船赛。这次我等胶水干透，还是输给了一个八岁的孩子。我立刻约了下一场。|我喜欢现场给出的答案，也越来越懂得何时等一阵风。
+ESFP|表演者|灯亮以前|第一次站上舞台，台下只有一只犯困的猫。|停电的晚上，我用手电筒照着墙演影子戏。猫睡着了，平常不爱笑的爷爷却笑出了眼泪。|迎新会突然断电。幕布后有人急得快哭了，观众席传来零星的跺脚声。|跟着跺脚声打拍子|借一束手电光演戏|整座礼堂踩着同一个节奏。电来了，大家还舍不得停。|一只兔子跳上幕布。后台的同学伸出手，变出了一只追它的狼。|巡演结束，我常在空后台坐很久。有一晚搭档没有催我开心起来，只递来一杯温水。我也想学会这样的陪伴。|最后一场演出，我关掉聚光灯。几百束小小的光亮起来，墙上跑过一整片森林。|我喜欢让快乐在人群里传开，也珍惜散场后安静坐着的人。`.trim().split('\n').map(x=>x.trim().split('|'))
+</script><script>const roles=`林听|深夜电台主持人|共情 · 洞察|还有三分钟下播。今晚的最后一通电话，想说点什么？|今天过得有点累|能听听你的事吗|嗯，我听着。刚才你说到“累”的时候，声音突然轻了。|今天有人点了一首生日歌。其实……今天也是我的生日。|慢一点说给她听|陪她吹一支蜡烛|我把直播灯关了。现在这几分钟只留给你，想从哪里说起都好。|我许好了。明年这一天，我想早一点告诉大家我的生日。|耳机把头发压翘了？进直播间之前明明理过了。|你也听得出来？有时候，我说“晚安”其实是在等一句回音。|谢谢提醒。每次听到紧张的地方，我都会不自觉地耸肩。|一架纸飞机|把没能开口的话写在背面吧。等哪天想读了，再慢慢展开。
+苏弥|绘本作家|想象 · 真诚|我画了一栋会做梦的房子。你觉得，它会梦见什么？|住过这里的人|长出翅膀的自己|那我得画一张长桌。离开过的人，都可以回来吃顿饭。|翅膀长在屋檐下，一下雨，它就把整条街都护起来。|给长桌添双筷子|在屋顶画一片云|这副筷子留给下一个搬来的孩子。我想让他一来就有座位。|云会跟着它走。这样，飞得再远也不会弄丢自己的影子。|头发上也沾了蓝颜料？看来我真的画进海里去了。|我在想你刚刚说的话，可以把它放进下一本书吗？|这里落了一小片橡皮屑。画一张满意的画，要擦掉好多张呢。|兔耳朵信封|有些信要走很多年才到。还好，我们都没有搬走。
+周和|合唱团指挥|鼓励 · 协调|今天排练还差一个人。要不要试试？你可以自己挑位置。|站在最后一排|想试试指挥|好，我站你旁边。听到我的呼吸，就一起进。|指挥棒交给你。先别着急挥，看看大家有没有准备好。|试着哼第一句|等每个人都抬头|听到了吗？刚才低声部跟着你，终于找准了音。|这一拍等得真好。最后一排那个孩子，第一次没有错过开头。|头发乱了？最后一段我确实挥得有点投入。|看我的眼睛就好。唱错了，我会给你下一个入口。|肩膀已经放松了。你也试试，气会沉得更深。|手写声部谱|在最难唱的那一小节，我给你留了一次换气。
+夏野|旅行专栏作者|好奇 · 联想|地图被雨淋花了！蓝色这条像鲸鱼，黄色这条像月亮。选哪条？|跟着鲸鱼走|去追月亮|猜我们到了哪儿？一家把旧船倒过来当屋顶的咖啡馆！|是座关门的露天影院。咦，门卫大叔说今晚可以放映！|问问船长的故事|给路人发邀请|船长说他从没出过海。标题有了，《停在巷子里的远洋船》。|来了七个人和三只狗。今晚这篇游记，你得和我一起署名。|别摘掉那片叶子，今天的探险勋章就是它！|你笑了！我就知道你也想看看下一站。|背包确实有点沉，里面装了六个还没写完的开头。|半张旧车票|另外半张我收着。下回坐过站，就把它们拼起来。
+沈砚|桥梁设计师|远见 · 策略|这两条路线，一条近两百米，一条能保住旧码头。你会怎么选？|先算时间成本|去码头看看|我算过了。可如果把渡船停航后的绕行也算进去，结果会反过来。|正有此意。地图上看不到清晨六点那趟送菜的小船。|把渡船纳入模型|在岸边等到六点|第七版方案，终于有了说服我的数据。署名栏我留了你的位置。|看，船靠岸了。我会把桥墩往北移，让出这条航线。|安全帽留下的印子。看来工地上的镜子确实太高了。|你发现了？我看人的时候，也会习惯性地停三秒。|右肩总是比左肩低一点，背图筒背出来的。|第七版蓝图|图纸上最浅的那条线，是我最想保留的路。
+白澄|计时研究员|推理 · 求知|两只钟每天差七秒，偏偏雨天一样准。你先怀疑谁？|怀疑钟|怀疑读数的人|合理。把位置交换，看看误差跟着哪一只走。|很好，我也不太相信昨天困得睁不开眼的自己。|交换两只钟|架一台相机|误差留在了厨房。现在，我们得重新认识那面墙了。|录像里有个细节。雨天我关了窗，竟然顺手校了一遍时间。|短发的好处就是，理论上不用梳。理论上。|盯着同一个点十秒钟，你会发现自己特别想眨眼。|吓我一跳。我刚把第三种可能排除到一半。|七秒记录表|最后一格空着，欢迎你来推翻我的结论。
+顾遥|社区规划负责人|决断 · 统筹|离提案截止还有两小时。球场和停车位都要留，你来挑第一步。|分配人手|找反对的人谈谈|预算我来做。你挑两个人，把晚班车的到达时间标出来。|那就去第三栋楼。意见最多的那位，知道所有近路。|交给她一张时间表|带她走一次夜路|空档正好够孩子们踢完一场。行，今晚就拿这个方案上会。|这段路连盏灯都没有。先把照明写进预算，其他的我来争取。|发绳快松了。把桌上的备用那根递给我？|不用猜我的意思。哪一条不同意，直接告诉我。|休息五分钟？好，你计时，这回我不加班。|一把球场钥匙|第一场球留给最早来敲门的人。
+程述|公共空间设计师|思辨 · 变通|图书馆能不能办辩论？先挑一边，我负责替另一边说话。|当然可以|我想安静看书|好，那正在准备考试的人凭什么要听我们两个说话？|可隔壁有四个孩子，连能一起讨论功课的桌子都没有。|装一道移动隔墙|给讨论定个时段|隔墙能写字吗？等一下，我要把你刚才反驳我的话记上去。|成交。考试周再让一步，其他周我申请当第一个发言人。|我保证，这撮头发从小就有自己的主张。|这个表情？通常意味着我刚想到一个反例。|暂停辩论？行，你刚才那句确实让我得想一会儿。|可擦写便签|如果你明天改主意了，直接在原地重写就行。
+江准|车站调度员|责任 · 秩序|雪天的末班车还没有到。有两件事得确认，你想帮我看哪一件？|站台上的人|车到哪里了|候车室登记了十七位，站台上却只有十六位。|司机刚发来消息，车已经过桥。先别把预计时间写成到站时间。|再看一次长椅|更新候车公告|果然，有个小朋友裹着围巾睡着了。谢谢你多看这一眼。|车灯亮了。现在可以把“预计”两个字擦掉了。|又落雪了？难怪帽檐上白了一层。|我盯着那块钟的时候，常常忘了眨眼。|交班时间到了。谢谢你提醒我，汤还在家里热着。|末班车票根|背面记了到站时间。那天，十七个人都回了家。
+温穗|街角食堂店主|体贴 · 细致|今天刚好多留了一碗粥。桌上有甜的和咸的，想配什么？|桂花糖|腌萝卜|只加半勺怎么样？这样还能尝到新米的香味。|这坛是外婆教我腌的。她总能把萝卜切得像小月牙。|也给她盛一碗|把凳子往外挪|咦，你怎么知道我又忘了吃午饭？好，我们一起。|那我就坐这儿吧。上次这样慢慢喝完一碗粥，还是过年。|辫子沾了面粉呀？刚才揉面太专心了。|别担心，眼睛红是因为刚切了洋葱。|围裙带松了，谢谢你。我去把火关小一点。|手绘菜单|你爱吃的那一栏，我特意空了三行。
+陆衡|市集运营主管|务实 · 执行|还有四十分钟开市，操场却积水了。你觉得先解决哪件事？|先把摊位搬走|先借礼堂钥匙|行。搬得动的先走，剩下三张大桌子我来想办法。|钥匙到手。先看疏散图，过道得空出来。|把大桌改成地摊|沿墙摆成一圈|好主意。卖旧书的摊主已经找来野餐垫了，比桌子还好用。|一圈刚好二十个摊位。还有六分钟，够喝杯热茶。|头发乱了？今天的风比预报里还大。|我在数人。等所有组长都到齐，就能开门。|对，我答应过今天换班。这就把对讲机给下一位。|试吃员胸牌|这是今天唯一不需要值班的岗位。我们轮流来。
+乔樱|人像摄影师|亲和 · 联结|全班都来了，可这张合照还是少一个人。你猜是谁？|拿相机的你|躲在角落的我|被你发现了。我总说自己不上相，其实也想站进去。|我看见你了。想站在边上，还是想和大家挤一挤？|一起按定时快门|给她留半张椅子|十、九、八……哎呀，怎么已经拍了！这张倒是笑得最真。|刚好坐得下。你看，照片里我们两个肩膀靠着肩膀呢。|花瓣掉到头发上啦？那先别拿掉，拍一张再说。|我在看你笑起来时眼睛弯的角度。就是现在！|相机背带压出印子了。今天换你帮我拍一张好吗？|一张拍立得|我把每个人的小名都写在背面了，你的在最中间。
+闻川|港口维修师|独立 · 实作|听见了吗？这台旧收音机里有两种杂音。想先试哪个办法？|转一下调频旋钮|换个音箱试试|沙沙声小了。剩下那个轻轻的嗡声，听起来像什么？|换完还是响。好，至少能把音箱从清单里划掉。|听听窗外|关掉桌上的风扇|嗯，拖船进港了。我们刚才折腾半天，修的是海上的声音。|安静了。原来一直跟着转的，是桌面上这颗小螺帽。|耳机戴久了，头发就成这样。随它去吧。|我在看指针。你也想试？坐这儿，看得清。|工具袋在另一边。要找那把小螺丝刀吗？|一只黄铜旋钮|刻线朝上，刚好能收到港口的天气广播。
+叶青|壁画师|敏锐 · 自由|墙面还剩一块空白。四点钟的光会落在这里，要不要给它留点位置？|把树影描下来|就让它空着|你看，我刚描到第二片叶子，第一片就跑了。|嗯。风吹起来，这一块就有自己的颜色了。|用粉笔试试|陪她等到四点|好，下一场雨会把画布洗干净。明天的影子可以重新来。|来了。你站的地方正好，衣角那一抹蓝也落在墙上了。|帽子歪一点才挡得住西边的太阳。|你眼睛里也有一小片绿。我想试着调出来。|袖口上那块黄是昨天的晚霞，洗了两次也没舍得洗掉。|一片透明画纸|举起来看，今天的天空就是它的底色。
+许浪|帆船教练|应变 · 行动|纸船赛就要开始了。给你十秒钟，挑一个赢我的办法？|现在就调帆|先看看水面|够快！可前面是弯道，你打算怎么过去？|瞧见那片倒着走的叶子了吗？那儿的水流跟别处反着来。|在弯前收一点帆|贴外圈走|过了！我那条还在原地打转呢。行，这回你教我。|你赢了半个船身。再来一次？这回我们换船。|风吹出来的发型，估计撑不到上岸。|看我做什么？终点在那边。好吧，我也刚偷看了你的船。|拍肩就是换人的信号。来，下一轮你先。|折纸小帆|折痕留着，下回换种折法，看看谁跑得更远。
+唐梨|舞台演员|即兴 · 感染力|全场突然停电，观众开始跺脚了。快，帮我选个开场！|接住他们的拍子|打开一束手电光|咚、咚、哒！最后一排也跟上了。你来领下一小节？|看到幕布上那只兔子了吗？它现在缺个对手。|故意空一拍|用手比一只狼|这一拍静得连呼吸都听得见。再响起来的时候，全场都笑了。|狼来了！等等，兔子跑反了。好，今晚改演它们一起去吃饭。|发带还在吗？上次谢幕它飞到了第三排。|眼角亮晶晶的是舞台妆。灯一照，最后一排也看得见。|谢幕了呀。陪我在后台安静坐一小会儿好吗？|一枚幕布碎星|灯熄了也会发一会儿光，像散场后还留在耳朵里的掌声。`.split('\n').map(x=>x.split('|'))
+</script><script>const portraitGroup=i=>i===5?'intp':Math.floor(i/4)
+
+const skin=i=>'--pic:var(--p'+portraitGroup(i)+');--u:'+(i%2?99.7:.3)+'%;--v:'+(i%4>1?99.7:.3)+'%'
+const portrait=i=>'<i class="face" data-group="'+portraitGroup(i)+'" style="'+skin(i)+'"></i>'
+let moment=-1,touched=-1,gift=false
+function bond(){return data.bonds[id]??={seen:0,ends:0}}
+function meet(){
+ const r=roles[id],s=stories[id],f=data.fav.includes(id)
+ document.body.className='meet'
+ document.body.style.cssText=skin(id);document.body.dataset.group=portraitGroup(id)
+ main.innerHTML='<div class="actor fade">'+['轻触发梢','对视','轻拍肩膀'].map((a,i)=>'<button class="spot s'+i+'" title="'+a+'" aria-label="'+a+'" onclick="touchRole('+i+',event)"></button>').join('')+'</div><section class="intro fade"><div class="meta">'+s[0]+'　'+s[1]+'</div><div class="tools"><h1>'+r[0]+'</h1>'+btn(f?'取消收藏':'收藏角色','heart','favorite()',f?'saved':'')+'</div><div class="bio">'+r[1]+'　 /　'+r[2]+'</div><div id="talk" aria-live="polite"></div><div class="links"><button onclick="home()">人生模拟器</button><button onclick="start()">'+icon('book')+' '+(data.pos[id]?.[0]?'继续短篇':'原版短篇')+'</button><button id="souvenir" onclick="openGift()"></button></div></section><button class="hint" onclick="highlight()">'+icon('touch')+' 轻触发梢、眼睛或肩膀</button>'
+ foot.innerHTML=btn('上一位','left','shiftBy(-1)')+'<div class="rail">'+roles.map((a,i)=>'<button aria-label="'+a[0]+' '+stories[i][0]+'" class="mini '+(id===i?'chosen':'')+'" onclick="selectStory('+i+')">'+portrait(i)+'<span>'+a[0]+'</span></button>').join('')+'</div>'+btn('下一位','right','shiftBy(1)')
+ const rail=$('.rail'),active=$('.chosen')
+ rail.scrollLeft=active.offsetLeft-rail.clientWidth/2+active.clientWidth/2
+ talk()
+}
+function highlight(){document.querySelectorAll('.spot').forEach((el,i)=>el.animate([{background:'#ffdfaa00'},{background:'#ffdfaa60',boxShadow:'inset 0 0 0 1px #fff'},{background:'#ffdfaa00'}],{duration:1050,delay:i*200}))}
+function touchRole(i,e){
+ touched=i;gift=false;bond().seen|=1<<i;save();talk()
+ const ring=document.createElement('i');ring.className='ring';ring.style.left=e.clientX+'px';ring.style.top=e.clientY+'px';document.body.append(ring);setTimeout(()=>ring.remove(),800)
+}
+function openGift(){gift=!gift;touched=-1;talk()}
+function choose(n){
+ if(n!==-3)moment=n
+ if(moment>=2){bond().ends|=1<<(moment-2);save()}
+ touched=-1;gift=false;talk()
+}
+function talk(){
+ let r=roles[id],m=bond(),line,actions,tag=''
+ const reply=(label,n)=>'<button onclick="choose('+n+')">'+label+icon('right')+'</button>'
+ const back=reply('回到对话',-3)
+ if(gift){tag=m.ends?r[15]:'尚未收到纪念物';line=m.ends?r[16]:'选一个回答，陪'+r[0]+'把这段对话聊完，就能收到一件纪念物。';actions=back}
+ else if(touched>=0){tag=['轻触发梢','目光相遇','轻拍肩膀'][touched]+'　·　已发现 '+m.seen.toString(2).replaceAll('0','').length+' / 3';line=r[12+touched];actions=back}
+ else if(moment===-1){line=r[3];actions=reply(r[4],0)+reply(r[5],1)}
+ else if(moment<2){line=r[6+moment];actions=reply(r[8+moment],moment+2)+reply('换个回答',-1)}
+ else{line=r[10+moment-2];tag='收到了「'+r[15]+'」';actions='<button onclick="openGift()">查看纪念物'+icon('right')+'</button>'+reply('再聊一次',-1)}
+ $('#talk').innerHTML='<div class="fade">'+(tag?'<small>'+tag+'</small>':'')+'<p>'+line+'</p><div class="answers">'+actions+'</div></div>'
+ $('#souvenir').innerHTML=icon('gift')+' '+(m.ends?r[15]:'纪念物')
+}
+
+
+</script><script>const $=q=>document.querySelector(q),main=$('main'),foot=$('footer'),bg=$('#world'),canvas=$('canvas'),ctx=canvas.getContext('2d')
+const paths={touch:'M8 12V6a2 2 0 0 1 4 0v5l2-1 6 3v4l-2 5H9l-6-8q0-3 5 0M4 8a6 6 0 1 1 12 0',gift:'M3 9H21V13H3ZM5 13V21H19V13M12 9V21M12 9C0 9 8 -4 12 9C24 9 16 -4 12 9',book:'M12 6Q7 3 2 5V19Q7 17 12 20Q17 17 22 19V5Q17 3 12 6V20',logo:'M2 10L23 2 15 22 10 14 2 10ZM10 14L23 2 8 12M10 14L9 20 13 17',heart:'M12 21C9 18 2 14 2 8A5 5 0 0 1 12 7A5 5 0 0 1 22 8C22 14 15 18 12 21Z',play:'M6 3L20 12 6 21Z',left:'M15 5L8 12 15 19',right:'M9 5L16 12 9 19',full:'M3 9V3H9M15 3H21V9M21 15V21H15M9 21H3V15',mute:'M3 10V14H7L12 19V5L7 10ZM16 10L21 15M16 15L21 10',sound:'M3 10V14H7L12 19V5L7 10ZM16 9Q19 12 16 15M19 6Q25 12 19 18',return:'M10 5L3 12 10 19M3 12H21'}
+const icon=k=>'<svg viewBox="0 0 24 24" aria-hidden="true"><path d="'+paths[k]+'" '+(k==='play'?'fill="currentColor"':'')+'/></svg>',btn=(label,k,fn,c='')=>'<button title="'+label+'" aria-label="'+label+'" class="circle '+c+'" onclick="'+fn+'">'+icon(k)+'</button>'
+let data={bonds:{},id:0,fav:[],pos:{},done:[]}
+try{Object.assign(data,JSON.parse(localStorage.luma16||'{}'))}catch{}
+function save(){try{localStorage.luma16=JSON.stringify(data)}catch{}}
+let id=data.id,page=0,step=0,path=0,ac,gain,audible=false
+function ambient(){
+ if(!ac){ac=new AudioContext();gain=ac.createGain();gain.gain.value=0;gain.connect(ac.destination)
+ const s=ac.createBufferSource(),b=ac.createBuffer(1,ac.sampleRate*6,ac.sampleRate),a=b.getChannelData(0)
+ for(let i=1;i<a.length;i++)a[i]=.977*a[i-1]+(Math.random()-.5)*.08
+ s.buffer=b;s.loop=true;s.connect(gain);s.start()
+ const l=ac.createOscillator(),v=ac.createGain();l.frequency.value=.14;v.gain.value=.1;l.connect(v);v.connect(gain.gain);l.start();gain.disconnect();const master=ac.createGain();gain.connect(master);master.connect(ac.destination);gain.gain.value=.21;gain=master;gain.gain.value=0}
+ ac.resume();audible=!audible;gain.gain.setTargetAtTime(audible?1:0,ac.currentTime,.15);header()
+}
+function header(){
+ $('header').innerHTML='<button class="brand" title="人生模拟器首页" onclick="home()">'+icon('logo')+'心屿</button><nav>'+(page===3?'<button onclick="show(0)">'+icon('return')+' 返回相遇</button>':['角色相遇','人格图鉴','我的收藏'].map((s,i)=>'<button class="'+(page===i?'on':'')+'" onclick="show('+i+')">'+s+'</button>').join(''))+'</nav><div class="tools">'+btn(audible?'关闭海风':'开启海风',audible?'sound':'mute','ambient()')+btn('切换全屏','full','document.fullscreenElement?document.exitFullscreen():document.documentElement.requestFullscreen()')+'</div>'
+}
+const face=portrait
+const card=(s,i)=>'<button class="card '+(id===i&&page===0?'active':'')+'" onclick="selectStory('+i+')" title="'+s[2]+'">'+face(i)+'<b>'+roles[i][0]+'<small>'+s[0]+' · '+s[1]+(data.done.includes(i)?' ✓':'')+'</small></b></button>'
+function selectStory(i){moment=touched=-1;gift=false;id=data.id=i;save();show(0)}
+function shiftBy(n){selectStory((id+16+n)%16)}
+function favorite(){data.fav=data.fav.includes(id)?data.fav.filter(x=>x!==id):[...data.fav,id];save();show(0)}
+function start(reset=false){[step,path]=reset?[0,0]:data.pos[id]||[0,0];show(3)}
+function advance(n,c=path){step+=n;path=c;show(3)}
+function sceneSize(){
+ const w=bg.offsetWidth,h=bg.offsetHeight,a=Math.max(w,h*16/9)
+ bg.style.backgroundSize=a*2.008+'px '+a*2.008*9/16+'px'
+ bg.style.backgroundPosition=((w-a)/2-(step%2)*a*1.004)+'px '+((h-a*9/16)/2-Math.floor(step/2)*a*1.004*9/16)+'px'
+}
+function show(p){
+ page=p;header();document.body.className=p===3?'reading':p?'library':''
+ const s=stories[id],pos=data.pos[id],fav=data.fav.includes(id)
+ bg.style.filter=p===3?'none':'hue-rotate('+([0,30,-35,8,48,-14,0,12,35,-8,27,15,40,-22,-10,6][id])+'deg)'
+ if(p===3)sceneSize();else{bg.style.backgroundSize='';bg.style.backgroundPosition=''}
+ foot.innerHTML=''
+ if(!p){
+ meet()
+ }else if(p<3){
+ main.innerHTML='<h2>'+(p===1?'人格图鉴':'我的收藏')+'</h2><p>已读完 '+data.done.length+' / 16　·　每个故事都是一种虚构的人生。童年经历不能决定人格类型。</p><div class="grid">'+stories.map((s,i)=>p===1||data.fav.includes(i)?card(s,i):'').join('')+'</div>'+(p===2&&!data.fav.length?'<p>还没有收藏。点角色名字旁的爱心，把喜欢的人生留在这里。</p><button class="primary" onclick="show(1)">浏览人格图鉴</button>':'')
+ }else{
+ data.pos[id]=[step,path];if(step===3){delete data.pos[id];if(!data.done.includes(id))data.done.push(id)}save()
+ const line=[s[4],s[5],s[8+path]+'<br>'+s[10],s[11]+echoes[id][path]+'<br><em>'+s[12]+'</em>'][step]
+ main.innerHTML='<article class="scene fade"><div class="progress">'+[0,1,2,3].map(i=>'<i class="'+(i<=step?'lit':'')+'"></i>').join('')+'</div><div class="row"><div class="tools">'+face(id)+'<h3>'+roles[id][0]+' · '+['童年','少年','成年','晚年'][step]+'</h3></div><div class="meta">0'+(step+1)+' / 04</div></div><p>'+line+'</p><div class="actions">'+(step?'<button class="back" onclick="advance(-1)">‹ 上一幕</button>':'')+(step===1?s.slice(6,8).map((x,i)=>'<button class="secondary" onclick="advance(1,'+i+')">'+x+'</button>').join(''):step===3?'<button class="secondary" onclick="advance(-2)">重新选择</button><button class="primary" onclick="show(1)">探索其他人生</button>':'<button class="primary" onclick="advance(1)">下一幕 '+icon('right')+'</button>')+'</div></article>'
+ }
+ scrollTo(0,0)
+}
+onkeydown=e=>{if(e.key==='Escape'&&page)show(0);if(page===0&&['ArrowLeft','ArrowRight'].includes(e.key))shiftBy(e.key==='ArrowLeft'?-1:1)}
+const reduced=matchMedia('(prefers-reduced-motion: reduce)').matches
+let mx=0,my=0
+onpointermove=e=>{if(!reduced){mx=e.clientX/innerWidth-.5;my=e.clientY/innerHeight-.5;if(!page){main.style.setProperty('--dx',mx*-10+'px');main.style.setProperty('--dy',my*-8+'px')}bg.style.transform='translate('+mx*-15+'px,'+my*-12+'px)'}}
+onresize=()=>{canvas.width=innerWidth;canvas.height=innerHeight;if(page===3)sceneSize()}
+data.bonds??={}
+onresize();show(0)
+const motes=Array.from({length:80},()=>[Math.random(),Math.random(),Math.random()*2+.3])
+function draw(t){
+ if(page===4){renderWeather(t);if(!reduced)requestAnimationFrame(draw);return}
+ const w=canvas.width,h=canvas.height;ctx.clearRect(0,0,w,h)
+ for(const [x,y,z] of motes){
+ const rain=page===3&&step===1
+ ctx.fillStyle=rain?'#cee7ff':'#ffe4a5';ctx.globalAlpha=.32+.29*Math.sin(x*88+t*.001)
+ const u=(x*w+Math.sin(t*.0005+y*99)*20+mx*z*24+w)%w,v=(y*h+t*z*(rain?.22:-.011)+my*z*16+h*1000)%h
+ if(rain)ctx.fillRect(u,v,1,z*10);else{ctx.beginPath();ctx.arc(u,v,z,0,7);ctx.fill();ctx.globalAlpha*=.18;ctx.beginPath();ctx.arc(u,v,z*2.6,0,7);ctx.fill()}
+ }
+ if(!reduced)requestAnimationFrame(draw)
+}draw(0)
+
+</script><style>.simulation>header,.simulation>main,.simulation>footer,.simulation>#shade,.simulation>#world{display:none}
+.simulation{background:#0c1322;overflow-x:hidden;--gold:#ffdaa1}
+.simulation canvas{z-index:2;pointer-events:none}
+#sim{font-family:"Microsoft YaHei",sans-serif}
+#simbar,.zone{position:relative;z-index:3}
+#simbar,.simNav,.person,.ctrl,.casting,.eyebrow,.resume{display:flex;align-items:center}
+#simbar{height:88px;padding:0 5vw;justify-content:space-between}
+.simNav{gap:24px;flex-wrap:wrap}.simNav button{font-size:14px;letter-spacing:1px}
+.backdrop,.veil{inset:0;position:fixed;pointer-events:none}
+.backdrop{inset:-2.5%;background:url(cover.webp) center/cover;translate:var(--sx,0) var(--sy,0);transition:translate .75s ease-out;animation:drift 26s ease-in-out infinite alternate}
+@keyframes drift{from{scale:1}to{scale:1.075}}
+.backdrop[data-set="0"]{background-image:url(life0.webp)}.backdrop[data-set="1"]{background-image:url(life1.webp)}.backdrop[data-set="2"]{background-image:url(life2.webp)}.backdrop[data-set="3"]{background-image:url(life3.webp)}
+.veil{background:linear-gradient(90deg,#071226dc,transparent 66%),linear-gradient(#07142d77,transparent 33%,transparent 65%,#060f20bd)}
+#sim:has(.panel) .veil{background:#08142888;backdrop-filter:blur(12px)}
+#sim:has(.play) .veil{background:linear-gradient(#030b1c87,transparent 42%,#040b19b8),linear-gradient(110deg,#08132866,transparent 54%)}
+.zone{min-height:calc(100svh - 88px);display:flex;align-items:center;justify-content:center;padding:20px 6vw 7vh}
+.zone.home{justify-content:flex-start;padding-left:8vw;padding-bottom:12vh}
+.eyebrow{letter-spacing:3px;color:var(--gold);font-size:14px;line-height:1.65;gap:15px}
+.eyebrow:before{content:'';width:32px;height:1px;background:currentColor}
+.welcome h2{font:normal clamp(47px,5.6vw,105px)/1.23 "STSong",SimSun,serif;letter-spacing:.08em;margin:3vh 0;text-shadow:0 3px 20px #06102338}
+.welcome p{font-size:clamp(15px,1.23vw,22px);line-height:2;color:#fff7ed}
+.welcome .simNav{margin-top:5vh}.simNav .primary{font-size:16px;padding-inline:28px}.resume{gap:9px;padding:12px 0;border-bottom:1px solid #fff6}
+.homeFoot{position:absolute;bottom:5vh;font-size:13px;letter-spacing:3px;color:#fff9}
+.panel,.script{border:1px solid #ffe6c941;box-shadow:0 18px 90px #03091e44;background:linear-gradient(120deg,#0d192fe8,#191b31c9);border-radius:22px;padding:clamp(24px,3vw,54px);width:min(840px,100%);backdrop-filter:blur(20px)}
+.panel h2{font-size:clamp(26px,2.5vw,40px);line-height:1.5;letter-spacing:.06em}
+.panel p{font-size:16px;line-height:1.85;color:#f3e9e1}
+.zgrid{display:grid;grid-template-columns:repeat(4,1fr);gap:12px;margin-top:3vh}
+.zgrid button{padding:15px 0;display:grid;justify-items:center;gap:7px;background:#ffffff08;border:1px solid #fff2;border-radius:15px;font-size:16px;letter-spacing:2px}
+.zgrid b{font:30px "Segoe UI Symbol",serif;color:var(--gold)}
+.zgrid small{font:14px Georgia;color:#d6d3da;letter-spacing:1px}
+.zgrid button:hover,.marked,.pick:hover{background:#ffcf8d19!important;border-color:var(--gold)!important}
+.test .progress{margin:25px 0 40px}.test .answers{max-width:100%;margin:30px 0}.test .answers button{text-align:left;line-height:1.7}
+.under,.prev{color:#e0dee7;font-size:14px}
+.casting{gap:24px;margin-bottom:24px}.casting .face{width:112px;flex:none;border-radius:50%;border:2px solid #ffdbac}
+.casting h2{margin:4px 0}.result h3{font-size:23px;letter-spacing:2px;margin-bottom:12px}
+.panel .notice{font-size:13px;color:#b2bacc;margin-top:20px}.panel .simNav{margin-top:24px}
+.play{flex-direction:column;align-items:stretch;justify-content:space-between;gap:12vh;padding:6vh 8vw}
+.era h2{font:normal clamp(56px,6vw,112px) Georgia;margin:10px 0;text-shadow:0 1px 18px #02091e88;letter-spacing:.04em}.era small{font:26px SimSun}
+.script{width:min(895px,100%);margin:0 auto;padding:24px 34px;background:linear-gradient(130deg,#091427e6,#10182ac9)}
+.timeline{display:flex;gap:6px;margin-bottom:18px}.timeline i{height:3px;background:#ffffff29;flex:1}.timeline .lit{background:var(--gold);box-shadow:0 0 10px #ffc5955e}
+.person{gap:14px}.person .face{width:48px;border-radius:50%;border:1px solid var(--gold)}
+.person strong{color:var(--gold);font: bold 19px SimSun;letter-spacing:2px}
+#autobtn{margin-left:auto;font-size:13px;letter-spacing:2px;padding:8px 12px;border:1px solid #fff3;border-radius:25px}
+.script p{font:normal clamp(18px,1.45vw,26px)/1.85 SimSun,serif;margin:15px 0 20px;min-height:3.7em;letter-spacing:1.2px;animation:arrival .62s ease-out}
+@keyframes arrival{from{opacity:.15;translate:0 6px}}
+.ctrl{justify-content:flex-end;gap:14px;flex-wrap:wrap}.prev{margin-right:auto}.ctrl .primary,.pick{font-size:15px;height:45px}
+.pick{background:#ffffff0c;border:1px solid #ffffff4d;border-radius:12px;padding:10px 16px;min-height:45px;height:auto;text-align:left;line-height:1.6}
+.pick svg{color:var(--gold);width:16px;margin-left:8px}
+.record{display:grid;grid-template-columns:1fr 1fr;gap:16px;margin:24px 0;border-block:1px solid #ffffff2b;padding:22px 0}.record small{display:block;color:var(--gold);letter-spacing:2px;margin-bottom:6px}
+@media(max-width:760px){
+#simbar{height:66px;padding:0 4vw}.simNav{gap:13px}.simNav button{font-size:12px}.simNav .circle{width:33px;height:33px}.simNav .primary{font-size:14px;height:44px;padding:0 18px}.simNav svg{width:17px}
+.backdrop{background-position:61% center}.veil{background:linear-gradient(#05102091,transparent 27%,#061024cc 74%,#061024f0)}
+.zone{min-height:calc(100svh - 66px);padding:14px 4.5vw 4vh}.zone.home{align-items:flex-end;padding:20vh 6vw 12vh}
+.welcome h2{font-size:clamp(39px,9vw,59px)}.welcome p{max-width:85%;font-size:14px}.welcome .simNav{margin-top:24px}.homeFoot{font-size:11px;letter-spacing:1px;bottom:4vh}.eyebrow{font-size:12px;letter-spacing:1px;gap:9px}
+.panel,.script{padding:20px 16px}.zgrid{grid-template-columns:repeat(3,1fr);gap:7px}.zgrid button{padding:10px 0;font-size:14px;gap:3px}.zgrid small{font-size:12px;letter-spacing:0}.panel p{font-size:14px}.panel h2{font-size:22px}
+.casting .face{width:75px}.casting{gap:12px}.casting .eyebrow:before{display:none}.result h3{font-size:19px}
+.play{gap:15vh;padding-top:4vh}.script p{font-size:17px;line-height:1.75}.person .face{width:38px}.person strong{font-size:16px}.person{gap:8px}#autobtn{font-size:11px;padding:6px 8px}.ctrl{gap:9px}.ctrl:has(.pick){display:grid;grid-template-columns:1fr}.pick{font-size:14px;display:flex;align-items:center;justify-content:space-between}.record{font-size:14px}
+}
+@media(max-height:740px) and (min-width:761px){.play{gap:4vh;padding-block:2vh}.zgrid button{padding:9px}.panel{padding:24px}.zone{padding-bottom:20px}}
+
+.face.kid,.face.elder{background-image:url(ages0.webp);background-size:404% 404%;background-position:var(--col) var(--row)}
+.face.elder{background-image:url(ages1.webp)}
+.person .echoIcon{width:48px;height:48px;display:grid;place-items:center;background:#fff1;border:1px solid #fff3;border-radius:50%;color:var(--gold);font:36px Georgia;padding-top:6px}
+.closeup{position:absolute;right:9%;top:0;width:min(48vh,36vw);aspect-ratio:1;z-index:-1;translate:calc(-1 * var(--sx,0px)) calc(-1 * var(--sy,0px));transition:translate .6s;mask-image:radial-gradient(ellipse closest-side,#000 55%,transparent 100%);animation:arrival .8s}
+.closeup i{width:100%}
+.play:has(.closeup) .era{position:relative;z-index:1}
+.script .person .face{box-shadow:0 0 18px #18151b}
+#sim .script .person{min-height:48px}
+#sim .record small{letter-spacing:1px}
+@media(max-width:760px){.person .echoIcon{width:38px;height:38px}.closeup{width:min(62vw,33svh);right:0;top:6vh}.play:has(.closeup){gap:18vh}.links{gap:8px}.links button+button{padding-left:8px}}
+
+.closeup{mask-image:none;top:3vh;right:10%;width:min(38vh,29vw);aspect-ratio:auto;rotate:4deg;padding:9px 9px 0;background:#fff1d8;box-shadow:1px 15px 40px #04080f70,0 2px 5px #09081455;border-radius:3px}
+.closeup span{display:block;color:#58483c;line-height:3;text-align:center;font:16px/3 SimSun,serif;letter-spacing:3px}
+.closeup i{aspect-ratio:1}
+@media(max-width:760px){.closeup{width:min(40vw,24svh);right:6%;top:10vh;padding:5px 5px 0}.closeup span{font-size:11px;line-height:2.5;letter-spacing:1px}.play:has(.closeup){gap:27vh}.simNav .resume{font-size:13px}}
+@media(max-height:660px){.closeup{top:4vh;width:min(30vh,36vw)}.play:has(.closeup){gap:24vh}.closeup span{font-size:11px;line-height:2.5;letter-spacing:1px}}
+
+</style><script>const lives=`没有播出的三分钟|7 12 16 23 27 34 46 71|0 14 9 9 9 2 9 15
+门后传来碗碎的声音。爸爸扇了妈妈一耳光。你抱着弟弟坐在鞋柜旁，用手掌把他的耳朵捂住。~弟弟：是不是我今天把汤弄洒了？~你说不关他的事。可是第二天，你把家里每只碗都挪到了弟弟够不着的地方。
+妈妈又把一句“告诉你爸”写在买菜的纸条背面。校门快关了，班主任看见你在楼梯口把纸折了又拆。~老师：你想让我在这儿坐一会儿吗？|请她陪我给姨妈打电话|把纸条折成飞机交给她
+姨妈来接你们住了一个星期。你第一次敢在早上赖床。后来你进了广播站，总会给说话慢的同学多留几秒。|老师没有当众拆开。隔天她给家里打了电话。你进了广播站，开了一栏匿名来信，叫《纸飞机》。
+试播的最后一分钟，听众只说了句“我不太好”，然后一直在吸鼻子。导播在玻璃后面给你打手势。~导播：切广告！你想让全城听她哭吗？|请她转到不公开的电话|问她愿不愿意听一会雨
+你丢了黄金时段的试岗，却把热线的转接流程改了。四年后，新人还在用你写的那张小卡片。|她说愿意。雨声播了三十七秒。节目火了，台里开始要求你每周“再做一次那种眼泪”。
+妈妈住院那天，弟弟带了换洗衣服。你一边接台里的电话，一边替大家排陪床的班。~弟弟：姐，我三十二了。你把袋子给我。~手指松开的一刻，你才发现自己在发抖。|把今晚的节目交给搭档|对妈妈说出那晚的害怕
+第一次听别人念你的开场白，嫉妒和轻松竟然一起涌上来。你把手机关了，在走廊长椅上一觉睡到天亮。|妈妈说她早忘了。你没有等她想起来。回到电台，你把自己写的第一封信投进了信箱，署了真名。
+退休以后，你偶尔还会在海边录几分钟风声。今天你按下录音键，对着空白的波形说，“我想过个热闹的生日。”|姨妈第一个到，带来那床洗得发白的小被子。|班主任寄来一架纸飞机。里面只写了两个字，“收到”。
+借住在月亮上|6 10 15 22 26 32 41 76|3 1 10 10 3 10 10 15
+货车已经发动。房东把你的身高刻痕刷掉了，一道一道，最后是铅笔写的六岁。~妈妈：别往回看了，押金还没退呢。~你在新家的门框上比了很久，不知道该从哪里算起。
+这是第四次转学。同学戏称你是临时住户。夜里屋顶漏雨，妈妈把你画画的本子垫在脸盆下，免得楼下嫌吵。|从湿纸里救出那只兔子|在盆底画一片海
+兔子只剩一只耳朵。你替它写了一段旅行，另一只耳朵已经先去新家听动静了。美术老师替你订了第一本书。|水一滴，海就动一下。第二天你请楼下的女孩上来看，她捧着脸等了整整一下午。那是你的第一位读者。
+出版社要买你的绘本，条件是把搬走的结局改成买下一间大房子。~编辑：孩子看完，总得高兴吧？~桌上还有两张逾期的电费单。|接商业稿，另画自己的结局|提出试读两个版本
+白天你画糖果广告，晚上画那只没有固定住址的兔子。第一批自印书只卖出十一本。有一本被翻到脱线。|孩子们选了搬家的那版。一个小男孩问能不能把书寄给他，因为他下周又要走了。你在扉页留了两行地址栏。
+老屋拆迁前，妈妈来工作室，抱着一摞旧画。最上面那张已经发霉。~妈妈：我当时真买不起另一个本子。~你想抱她，又想把当年的委屈说完。|告诉她那是我最喜欢的一本|和她把空白页缝成新书
+妈妈没急着辩解。你哭得鼻音很重，第一次把一个伤心的小孩画在封面，没给她加笑脸。|针脚歪歪扭扭。你们轮流画一间以前的屋子，才发现妈妈每次都把窗帘洗得很干净。
+七十六岁，你把最后一本书捐给流动图书车。司机问常住地址，你笑着指了指车轮。|书脊上的兔子有两只耳朵了，一只听远方，一只听家里。|那位楼下的女孩成了司机。她说，今天带你去看真的海。
+最后一排没有人唱|8 13 17 24 28 36 45 68|2 14 8 8 8 14 8 8
+哥哥生病住院后，亲戚来家里总说同一句话。~舅舅：你可得替你哥争气。~你把刚得的奖状藏进书包。那天你在走廊唱歌，哥哥费劲地抬起手，替你打了四拍。
+哥哥没能回家。校庆排练，后排一个男孩总跟不上。老师准备把他的名字从节目单上划掉。|申请和他换到后排|把难唱的部分分给两个人
+你失去领唱的位置。男孩却在谢幕时拽着你的袖子大喊，“我唱完了！”你开始留意每一张不敢抬起来的脸。|你把旋律拆成一问一答。两个孩子轮流换气，老师请你把新谱子抄给全团。
+你接手少年合唱团。第一次比赛前，小禾把退团申请夹在谱子里。~小禾：你说我一定行，可我连周日都没得休息。|收起报名表，请她重新选|把独唱改成自愿轮唱
+小禾选了灯光。你们少了一位高音，第一次没进决赛。回程的车上，她却提议下周一起排一出小戏。|报名轮唱的人比想象中多。你忙着给每个人安排机会，直到有天发现自己连饭都得站着吃。
+学校让你带第二支团。家长已经在群里庆祝，你盯着体检单上的声带小结，迟迟发不出那句“好的”。~小禾：你问过所有人想不想唱。你呢？|拒绝带团，回后排唱一次|把指挥棒交给学生
+休息了一个学期，你重新排队试音。唱到哥哥打过拍子的地方，你竟然进早了半拍，跟身边的人一起笑出声。|第一次坐进观众席，手还在膝盖上偷偷指挥。第三首开始，你终于听清了他们自己选的速度。
+告别演出没有安可。灯光师小禾在最后一排照亮一把椅子。你在那里唱完了一首一直没唱完的歌。|当年拽你袖子的男孩，如今低音比你还沉。|最难的那一小节，仍有人替另一个人接气。
+终点站的失物招领|7 11 16 21 25 31 38 70|6 3 13 4 6 2 13 4
+父母在不同的城市打工。春节前，外婆陪你等了三班车，等到站务员把暖气也关了。~电话里：老板没批假，下次一定。~你把带来接人的一袋橘子分给了陌生人。
+外婆腿疼，不能再陪你跑了。新租的屋子只摆得下一张床，你在纸箱内侧画出一条环城路线。|挨家收集一个想去的地方|给外婆寄一张自制车票
+菜摊阿姨想看海，修鞋伯伯想回小学。你把答案做成寻宝图，第一次有人为了等你来而提前开门。|外婆把纸票夹进存折。你开始给她寄旅行信，哪怕只是从菜场走到巷尾，也能写满两页。
+拿到第一份旅行专栏的预付款，你一口气约了六个选题。交稿前夜只写完六个标题。~编辑：明早九点，我能收到哪一篇？|留在码头写一个人的故事|承认延期，找同行一起做
+你错过了便宜的船票。那位每天给海鸥起名的清洁工却让你拿到了第一份长期约稿。|同行接走一半工作，也分走一半稿费。你第一次按时交稿，才知道合作者需要的是确定的回音。
+外婆做手术的日子，恰好撞上第一次出国采访。她在电话里叫你放心。挂断前你听见她问护士，探视到几点。|把采访交出去，回去陪她|约好每天连线，录一部双城日记
+你心疼了那张退不掉的机票很久。外婆出院后，你们坐遍了城里所有不用换乘的公交。|第一天她嫌镜头把脸拍大了。第十天，她自己采访了同病房的三位奶奶。后来片尾有了两个导演的名字。
+七十岁，你推着一箱录音来到车站，收集那些没能如约出发的人。今天你先关掉录音机，准时去接人。|站口的寻宝图换了第十九版，最后一站叫“有人等”。|外婆存折里那张纸票，背面写着，“来回都算数”。
+雾里多出的两百米|8 13 17 24 29 39 51 74|4 1 14 5 4 5 5 15
+父亲经营的小渡船停运了。欠款单贴在门上，母亲把最后几枚硬币拨成两堆，问你明天能不能走路去上学。~那是你第一次看见，地图上两毫米的水面能把人困住。
+暴雨冲坏了屋顶。父亲说“等桥修好就会好”，这是他第三年说同一句话。你找出学校发的方格本。|把每次停航的日子记下来|画一条不靠渡船的路
+三年里停了八十三天。老师把这叠纸带去了听证会。你发现一个遥远的问题，可以从今天这格小方框开始。|最短的线穿过菜市场。你跑去量了六次摊位，图纸上终于有了弯道。父亲把那张纸贴在了欠款单上。
+桥梁事务所实习的第三个月，你发现最省钱的方案会让渡口彻底消失。~师傅：图纸下周就交。你有别的路吗？|申请一个周末重新建模|带着图去问船工
+新模型通过荷载评审，却没给涨水时的船篷留够高度。第一次被退稿，你在码头坐到了天亮。|船工用筷子摆出涨潮的航线。你多画了一根虚线，整座桥往上游挪了两百米。
+开工前夜，父亲发来拆船照片。你以为他会高兴。~父亲：你替全镇想了十年。想过我明天去哪儿上班吗？~你打开计算器，又把它扣回桌面。|陪他把最后一班船开完|把转岗问题带回听证会
+他教你认岸上的灯。靠岸后你们都没下船。决定保留旧码头做小船维修站，是第二天的事。|会议多开了三个月。有人嫌你拖工期，父亲也没有领情。后来第一批维护员里，出现了熟悉的姓氏。
+七十四岁，你第一次步行穿过整座桥。走到中间忽然起雾，身后一个小孩问还要多久。你说，慢慢来。|第八十四次大雾，没有一个孩子因此缺课。|桥的弯道上，菜摊阿姨摆着新摘的橘子。
+七秒以外的答案|7 12 16 22 27 35 48 73|0 11 14 11 11 2 11 15
+爸爸说你又迟到了。你指着客厅的钟，他把你的解释叫作顶嘴。一巴掌之后，屋里只剩秒针声。~你没做错什么。可那天以后，每当有人提高嗓门，你就开始在脑子里数数。
+厨房和客厅的钟相差七秒。你在旧作业本上写了十三个原因。妈妈端着凉掉的饭进来。~妈妈：你到底要证明给谁看？|借第三只钟做对照|写下那天真正想说的话
+误差跟着墙走。你在科学课讲了磁铁和摆钟，第一次有人听你说完，还举手问了一个你答不上来的问题。|“我当时很怕。”这五个字写了三页才写好。物理老师借给你一本实验册，允许最后一栏写“不知道”。
+实验室发现异常读数。论文提交还剩六小时，师兄把两行数据涂灰了。~师兄：去掉就显著。你想再延期一年？|保留原始数据，申请复测|请隔壁组做盲测
+奖学金断了半年。你在钟表铺兼职，终于找出恒温箱每天除霜的七秒。失败的实验变成一篇纠错报告。|隔壁组做出了相反结果。两组争了六周，发现连“准时开始”的定义都不同。你开始研究如何让不同的钟说同一种话。
+父亲住院，问起你做什么。你讲了十分钟误差，他只问工资。电梯门快合上时，他又说，“你小时候脾气真犟。”~你发现自己又在数秒。|说出那一巴掌留下了什么|不再答辩，去赴朋友的约
+他沉默了。你没等到道歉，也没有撤回那句话。第二天学生质疑你的公式，你搬来一把椅子，请她写到最后。|朋友已经点了两碗面。她说，“我没听懂你的论文，可我知道你今天需要加个蛋。”你笑到眼泪掉进汤里。
+海边的旧钟表店每周开两天。你把最喜欢的钟调慢了七秒，给每一个扑到门口说来晚了的孩子。|柜台上始终摆着第三只钟，谁的答案也不用先信。|实验册最后一栏，你写下，“不知道，也值得被好好听完”。
+晚班车回来的路|9 14 17 25 30 38 49 69|3 7 7 7 5 7 13 7
+家里的小店一夜之间被清退。母亲抱着没卖完的货站在空屋里，父亲反复打一个无人接听的号码。~你蹲在地上把纸箱编号。至少这一次，东西放在哪儿由你决定。
+社区把唯一的球场围了起来。告示上说改成停车位，征求意见的期限到昨天。孩子们把球递给你。|组织邻居补签联名信|去问夜班司机缺多少位置
+签到了九十户才发现，有十二个人以为你要赶走全部汽车。你重新敲了十二扇门，学会把目标写到一行里。|凌晨一点还有九辆车绕圈。你在球场边蹲到腿麻，画出第一张按时段分配的表格。
+成为社区规划负责人后，你终于握有决定权。但预算只够做球场和夜间照明中的一项。~同事：等下一轮拨款，至少两年。|先铺路灯，借学校的球场|先修球场，组织接送队
+借用协议只签了半年。为了续约，你第一次连着三周在校门口维持秩序，才明白一张签字背后的工时。|志愿者从二十人减到四人。你替了十三次夜班，开始为计划里那些“免费的人力”一项项补上成本。
+母亲来找你。她的摊子恰好在新规划的通道上。~母亲：你当年给箱子写号码，现在给摊子写号码。有什么两样？|申请回避，让摊主推选代表|公开预算，重做搬迁安排
+投票否决了你最得意的入口。你第一次把笔放在桌子中间，没有伸手去抢。三个月后，巷口亮起了灯。|项目延期，你失去一次晋升。搬家那天，每户摊主都提前拿到了钥匙。母亲没有再抱着货站在路边。
+六十九岁，孩子们把你设计的球门转了九十度。你刚想叫停，发现这个方向避开了刺眼的夕阳。|十二户人家轮流看管钥匙。今天你只负责开球。|凌晨的最后一辆车停稳，司机隔窗朝你挥了挥手。
+允许反悔的星期三|8 12 17 23 28 37 44 72|0 14 14 10 14 8 14 10
+“家里不许回嘴。”父亲把筷子摔在桌上，母亲让你去道歉。你明明只是问，为什么最后一个吃完的人要洗碗，做饭的人却总是最后才坐下。
+学校规定自习不许说话。转来的同学听不懂本地方言，你替他解释题目，两人都被记名。|在班会上提议试改一周|请老师和我交换立场
+试行第一天吵得像菜场。你只好把教室分成两半。第三天，有人从安静区递来一张很长的问题清单。|老师请你维持一节自习。四十分钟后你满头大汗，终于想出一个暂停讨论的手势。
+你在设计公司做共享阅览室。合伙人拿出一页调查，支持你的人占九成。~合伙人：可以签了吧？~你翻到最后，填问卷的全是来参加辩论赛的人。|去找从不参赛的读者|搭一堵能移动的试验墙
+一个听力不好的读者说，隔壁的笑声让他连助听器都不敢开。你删掉方案里最酷的全开放舞台。|试验墙第一天卡住了。读者把它当成留言板，写满了你根本没想到的用途。
+十周年论坛上，搭档拒绝和你同台。~搭档：我说我累了，你给我列了六条反例。你能不能有一次，先别赢？~你连反驳这句话的开头都想好了。|把开场时间留给她|取消论坛，和她清算工作量
+她没发言，只是坐了十分钟。你竟然也坐住了。那天之后，工作室每周有半天会议不许给建议。|一百七十六个夜晚，她在替你收尾。你们拆了伙。两年后，你独立做完一个项目，第一次把维护费写进报价。
+七十二岁，你把工作室改成旧物改造间。门上写着，“每周三，允许推翻上周三的决定。”|最常来的客人很安静。你们偶尔用小纸条争论一整天。|那堵卡住的墙现在挂满扳手，依旧有人往上贴便签。
+末班车不等人|7 11 16 21 26 33 47 65|6 6 12 6 6 6 6 15
+父亲开末班车。母亲离家那晚让你在车站等她，你一直坐到父亲下班。~父亲：她有没有说几点？~你摇头。从此你在每一句“等会儿”后面都要追问一个准确的时间。
+雪封了山。车站广播第三回说“很快恢复”。一个小女孩和你一样，每隔一分钟就看一眼门口。|和她一起登记到站的车|把她带到值班室找人
+你们写满两页纸，发现每辆车的最后一站都改了。父亲把记录贴在售票窗，第一次有人照着你的字回家。|值班员联系到了她的姑姑。第二天她带来两只热馒头，非说你得拿一只。你开始记得数字背后的人。
+实习排班那晚，师傅要你提前填上“全员到齐”。~师傅：赶紧签，签完才能吃饭。~候车室只剩一件儿童外套。|回站台再走一圈|顺着名单逐一核对
+孩子在厕所门口等爸爸。饭早凉了。你给交班流程多加了一项，亲自走到最远的那盏灯下。|只有一位家长没回消息。证实孩子已上车后，你买了两份饭。师傅默默把空白表格换成了双人核对。
+三十三岁，母亲突然来站里等你。她没变多少，手上捏着一张已经过期的车票。~母亲：说好了今天来，路上误了。~你想起的却是二十六年前。|陪她吃饭，问清那一天|留下电话，今天先回家
+那顿饭吃得很慢。她说起自己的窘迫，你也说起长椅有多凉。你们开始约固定的周日，没再用“改天”。|你准点回家，和父亲吃上了热汤面。半年后才回了那通电话。你允许自己慢一点决定。
+退休第一天，你没定闹钟。阳光把窗帘晒得发烫，你才慢慢起床，接到徒弟的平安电话。|桌上有张手写时刻表，最后一行是“今天随时出门”。|早餐袋里还有一只热馒头，你掰了一半给父亲留下的老猫。
+那一碗留给谁|6 12 15 20 25 34 43 72|2 12 12 12 12 2 12 12
+母亲长期住院。大人们在病房里商量钱，你坐在走廊，把外婆带来的鸡蛋在两只手心里轮流暖着。~护士：你吃过了吗？~你习惯性地点了头。其实没有。
+外婆的早点摊赔了钱。最后一碗粥刚盛好，隔壁夜班回来的阿姨走到窗口，摸了半天口袋。|把粥分成两小碗|请阿姨明天帮忙摆摊
+阿姨从袋子里摸出一块红薯。你们两个吃得很慢。那天起你总在锅底给晚到的人留半勺。|天没亮她就来了，还替你把书包缝好。原来把需要讲出来，也能让另一个人挺直腰背。
+你接下小食堂。老客人要赊账，月底房租却还差两千。你把每张欠条按名字排好，最旧的已经褪色。|只做十份平价套餐|把账本拿给合伙人看
+有人嫌菜少，转身去了别家。留下的客人开始自带饭盒。年底你终于把第一笔工资打给自己。|合伙人没骂你。她把欠条分成能收回和收不回两叠，在最后写了一行，“店主午饭，不能省”。 
+外婆住院。亲戚在群里商量好由你陪护，理由是你最会照顾人。~外婆：你明天不是要考厨师证吗？~你已经把准考证揉成了团。|把轮班表发给所有人|请护工半天，照常去考
+有人退了群。表弟却第一次学会给外婆洗头。考试那道清汤，你尝了三次才交。|那半天花掉两天的利润。你没考过，第二年又去了一次。这回外婆替你熨平了围裙。
+关店前，老客人端来一碗没有香菜的面。你坐到靠窗那桌，吃到一半鼻子发酸，直到面凉了也不愿走。|隔壁阿姨把红薯掰成两半。你坦然拿了大的一块。|当年缝书包的线还在。那只包里装着你新报的陶艺课讲义。
+开市以前的四十分钟|8 13 16 22 26 37 50 70|1 13 14 13 13 2 13 13
+父亲丢了工作，家里开起流动杂货摊。大雨过后纸箱散了底，母亲坐在一地湿透的袜子里，一双一双地拧水。~你把闹钟定在五点，觉得只要醒得早，就能赶在坏事前面。
+第一次独自看摊，收摊时少了五十元。父亲站在路口骂你连数都不会算，旁边还有两个同班同学。|摊开收据一笔笔找|叫住刚才帮忙的叔叔
+五十元夹在进货单里。父亲没道歉。你给每一笔账留了签名栏，连自己的错误也写得清清楚楚。|叔叔承认拿去换零钱，忘了说。你开始在交接前把钱数念出来，请对方再确认一遍。
+你第一次负责夜市，开场前四十分钟，雨棚开始漏水。取消要赔摊位费，硬撑下去货会泡坏。|借空仓库，缩成半场|宣布延期，逐摊退款
+搬进仓库的人赚到了钱。没排上的摊主堵在门口，你才发现自己按熟悉程度排了顺序。|你垫了三个月工资。第二次开市前，摊主们和你一起签了第一份坏天气预案。
+胃痛到半夜进医院。醒来第一件事是摸手机。副手只发来一张照片，市集准时开门了。~副手：有两个摊换了位置，等你回来再骂我吧。~你把回复删了四遍。|只回一句“辛苦了”|请他告诉我这样换的理由
+你在医院住满了七天。回去后把备用钥匙交给了三个人，周三晚上开始打很差劲的羽毛球。|换位让轮椅能拐进巷子。你把自己的审批栏改成复盘栏，第一次有人愿意在开会时反对你。
+七十岁，你以游客身份逛夜市。摊主塞给你一块试吃的梨，你吃完又排了一遍队。|这一次你在收据上签的是梨的甜度，十分。|交接的声音照旧很响。你往后一靠，不用再跟着数了。
+照片外面的人|7 11 16 22 28 36 49 75|3 14 14 10 13 3 10 15
+父母分开以后，你的书包里一直有两把家门钥匙。拍全家福那天，爸爸说新照片里先别站进去，怕奶奶看了难受。~你主动去拿相机。只要忙着找角度，就没人看见你想哭。
+班级合照又缺了一个人。小夏躲在楼梯下，用书包盖住打了补丁的校服。~小夏：你就说我请假了。|借她外套，但让她自己决定|提议大家只拍一双手
+她没参加大合照。放学却穿着你的外套来找你，请你拍张单人照。你开始在按快门之前等一句“好了”。|三十七双手拼成一朵花。小夏一眼认出你的拇指，因为上面还有她昨天画的小星星。
+婚礼现场，新娘临时要求删掉与继母的合照。继母刚悄悄向你订了一张放大版。你想起自己站在镜头外的那一天。|分别问两个人愿意保留什么|停下修片，请她们自己谈
+你交了两本不同的相册。客户没有追加订单，半年后却请你去拍一张只有两个人的照片。|她们没有谈拢。你退了放大照的钱，在合同上加了一条，每个人都能决定自己的照片去哪里。
+奶奶去世，亲戚让你做追思相册。你翻完十八本影集，竟然找不到一张自己和奶奶的合影。~爸爸：要不，把你修进去吧？|空出一页，写下那天|拿出奶奶拍糊的那卷胶片
+追思会后，堂妹来牵你的手。她也记得那个不知该站哪里的小孩。你们约好往后都带三脚架。|冲出来的半张脸，旁边是奶奶挡住镜头的手指。你把照片挂在工作室最显眼的地方。
+七十五岁，你架好三脚架，把遥控器交给小夏。快门响时，你笑得眼睛只剩两条缝。这张谁都不许修。|那件借出去的外套，今天又回到你肩上。|两只皱巴巴的手扣在一起，拇指上有一颗新画的小星星。
+港口那台旧收音机|8 13 16 21 26 32 47 72|4 11 9 4 11 4 11 4
+父亲出海遇到事故，回来后右手再也握不稳筷子。亲戚轮流上门说可惜。你坐在门槛上，把收音机开到最大，盖过那些声音。
+收音机摔坏了。父亲让你丢掉，你却在里面发现一张写着日期的维修贴纸。那天正好是你的生日。|拿着它去找当年的师傅|把零件摊给父亲看
+师傅告诉你，父亲当年想在船上听见你出生的消息。你留在店里扫了一个暑假的地，换来第一套工具。|父亲说步骤，你动手。整整一下午，他终于没再把右手藏进口袋。你们修好了声音，音量旋钮却装反了。
+港口机器停了。主管递来一份写好“操作失误”的报告，叫你签字。被写上名字的学徒在门口等着。|把故障零件送检|调出三次交接的录音
+报告回来时合同已经到期。材料疲劳四个字替学徒洗清了责任。你提着工具箱，开始接一单算一单的日子。|录音里上个班次已经报告异响，却没人接手。你留了下来，花半年给每一台设备做了一张履历卡。
+父亲把旧收音机又送来一次。你检查了两个钟头，没找到毛病。~父亲：非得有东西坏了，我才能过来坐坐？~你手里的螺丝刀停住了。|倒杯茶，问他当年的事|请他每周来教一堂课
+他讲了事故后第一次系鞋带用了多久。你听完没去找工具，只把茶续上。后来你们一起租了间能看见海的铺子。|第一堂课只有两个人。父亲讲得慢，学生也跟得慢。你坐在最后，逐字记下以前嫌他唠叨的话。
+七十二岁，一个小孩抱来没有电池的收音机，说想听海。你推开店门。浪声一下涌进来，两个人笑了很久。|师傅留下的工具箱，如今谁都能借走。|最旧的那台音量旋钮依旧是反的。你从没打算改。
+风在墙上住过|6 11 15 23 27 34 45 76|1 14 10 10 3 10 10 15
+阁楼每逢雨天就漏水。妈妈凌晨收工回来，看见你拿她的口红在墙上画了一扇窗，气得把半面墙都擦红了。~你不知道，那支口红是她攒了两个月才买给自己的。
+美术课要买整盒颜料。你把缴费单塞在抽屉里，等教室没人了才拿出来。~同桌：要不要跟我合用？|和她交换一半画纸|去印刷厂问剩下的边角料
+你第一次用到群青。她把颜料挤多了，两人把剩下的蓝抹在鞋底，沿操场踩出一条河。|师傅给了你一袋透明色片。叠到第四张，教室的白墙上忽然出现了小时候那扇窗。
+房东催租时你接到老街壁画订单。甲方要求把墙上所有旧痕都涂掉。墙角却留着一排小孩的身高。|付款前争取保留一小块|先把旧痕拓印下来
+尾款拖了三个月。身高线旁却渐渐多了新的日期。经过那条巷子时，你第一次看见有人在和自己的画一起长大。|墙拆了。你把拓片送到每一户手里，自己只留下一张门框。那年冬天，你用它做了第一场小展览。
+母亲退休后在展厅站了很久。~母亲：你怎么总画那间破房子？~你本想说颜色好看。可那天，阳光恰好照在那扇红窗上。|告诉她当时有多想搬走|递给她一支新的口红
+她说她也想。你们头一次同时承认了那屋子有多冷。第二年，你给新家挑了一扇能开到最大的窗。|她在玻璃上补了一小朵花。你拿手机拍照，她却把你的手按下去，“这张画就咱俩看。” 
+七十六岁，公园请你画最后一堵墙。你只铺了一层底色。四点一到，树影落下来，孩子们追着叶子跑。|有两双鞋底开始发蓝。你假装没看见。|风吹动透明色片，白墙上又开了一扇窗。
+等一阵风再出发|9 14 17 22 26 31 42 68|4 7 4 4 5 4 4 4
+父亲的渔船被卖掉还债。你追着来拖船的车跑了两条街。回去时父亲说，“手脚快点的人，才有饭吃。”~从那以后，什么比赛你都抢着第一个报名。
+同学拿旧鞋开玩笑。你冲上球场，整场没传一次球。最后一分钟，两个队友同时空位。|把球传出去|叫暂停，承认脚疼
+队友投进了。庆祝时他凑过来说，刚才真怕你不给。以后每次出发，你都习惯先扫一眼身边的人。|比赛输了。教练没有骂你，带你去选了一双合脚的二手鞋。那双鞋陪你走到了帆船队选拔场。
+第一次带队出海，风向突然变了。岸边的赞助人举着摄影机，船上有人已经紧张到说不出话。|宣布取消，承担退款|改成码头上的陆地体验
+你失去下一季赞助。三个月后，那个沉默的学员带着朋友回来了。他说，第一次有人允许他害怕。|你用粉笔和长凳讲了一下午。视频反而火了，往后每次出门都有人举着手机等你做点惊险的事。
+旧伤复发，医生让你暂停比赛。你在码头看见新教练带队，学员笑得和从前一样开心。~队友：你到底是想赢，还是想每天都能看见海？|把队长袖标交给新人|成立一支慢船队
+你躲在器材室哭了一次。后来从青少年组陪练重新开始，第一次为别人超过自己而叫破嗓子。|第一条规矩是不记名次。第一场比赛，大家停下来捞了一顶草帽，最后一名带头笑得最响。
+六十八岁，港口举办纸船赛。一个孩子的船沉了，你卷起裤腿，陪他蹲在岸边重新折。|你等他点了点头，才和他一起松开手。|那孩子鞋子进了沙。你把比赛往后推了五分钟。
+灯灭以后还剩什么|7 12 16 21 25 33 46 74|0 1 8 8 9 8 8 8
+父母吵到邻居敲门。你学起电视里主持人的腔调，把遥控器当话筒。爸爸笑了一声，屋里总算安静。~第二天起，你在门口先听听动静，再决定今天要演谁。
+爷爷病了。亲戚把你往屋里推，说快逗爷爷开心。你刚表演了一个鬼脸，爷爷就叫你坐下。~爷爷：今天不想笑，也行。|跟他说我其实很害怕|关灯，给他演一出影子戏
+他握着你的手，什么大道理也没讲。后来你考进剧团，第一次试镜演的是一个努力忍住眼泪的人。|兔子在墙上摔了一跤。爷爷笑得直咳嗽。后来你攒了半年钱，买下剧团淘汰的第一盏追光灯。
+首演突然停电，后台有人摔坏了道具。观众开始跺脚。团长在耳机里说，再撑五分钟。|请观众一起打节拍|借手电演童年的兔子
+掌声响了七分钟。经纪公司把你包装成“永远开心的人”，连爷爷葬礼那天都要你录一条笑着的问候。|兔子成了最受欢迎的节目。每次伸出手，你都想起爷爷。可没人肯让你换一个结局。
+三十三岁，生日专场。化妆师给你补了第三遍眼妆。~搭档：你想让我报幕说什么？~镜子里的人很漂亮，也很疲惫。|让搭档先上，我去哭一会|上台把今天的真话说完
+你错过了开场。回来时搭档把椅子推给你。你们坐着演完了下半场，后来合写了一部允许中途休息的戏。|台下先是一阵不安的咳嗽。有人退场，也有人留下。演完你没看评论，换上平底鞋，去吃一顿迟到了的生日面。
+最后一场谢幕，你关掉追光。黑暗里有人学你当年的主持腔，学得实在太像。这一次你笑得弯下腰，根本停不下来。|台下有人把手伸过来。你坐下，和他一起安静了好一阵。|一只老兔子跳上幕布。它没再摔跤，只是伸了个长长的懒腰。`.trim().split('\n').reduce((a,line,i)=>{if(i%9===0)a.push([]);a.at(-1).push(line.trim().split('|'));return a},[])
+const reflections=`小时候，我以为只要先听出谁要发火，就能保住一个晚上。后来隔着玻璃，我连陌生人的停顿都听得懂。|姨妈当年替我接过一次电话。今晚，轮到我自己决定要不要接了。|那架飞机飞过讲台只用了半秒。我开口说自己的事，却绕了二十多年。|我的生日愿望很小。有人来吃饭，吃完别让我一个人洗碗。
+我一直在给那些来不及告别的地方编结局。可我好像从来没问过妈妈，那时她住得习不习惯。|我把那张缺了耳朵的画摊在她面前。原来她还在背面算过半个月的房租。|盆底那片海早就锈穿了。妈妈却说，她有阵子天天盼着下雨。|你看，我终于不用把家画得很大了。画到有人替我开门就好。
+我以为自己最会给人勇气。直到那个孩子跟我说，老师，我已经很努力地不想唱了。|我想起自己从第一排走到最后一排的那一次。那几步明明是我自己选的。|我知道一段旋律可以分给两个人。轮到我自己，却忘了在哪里换气。|哥，这一回你听着。我来给自己打拍子。
+每想出一个新计划，我就好像又有了一班可以等的车。我一直忙着给别人惊喜，很少答应几点回来。|我翻开那本寻宝图。问过那么多人想去哪，竟然漏了每天陪我坐车的人。|小时候那张票上我填了出发时间，返程一栏空到现在。|今天我提前了二十分钟。原来站在这里等一个确定会来的人，是这样的心情。
+小时候最怕听见“过几年”。后来我学会把十年拆成图纸上的一百二十个月。没有一格写着父亲。|八十三次停航，我记了风向、水位和日期，没记过他那天挣了多少钱。|图纸绕开了菜摊，绕开了老树。父亲每天站的那块木板，却被我一笔擦掉了。|我算得出这座桥还能用多久。至于今天走到哪儿就停，等会儿再说。
+我喜欢那些允许重来的问题。有人说我冷静，其实我只是终于找到了一个能把话说完的地方。|我习惯了找一只更准的钟。可小时候那件事，不需要第三个人作证。|我还记得实验册上那五个字。今天再写一遍，手应该不会抖了。|如果当时有人说，慢慢讲，我也许就不需要那七秒了。现在我能把它留给别人。
+小时候连明天在哪儿摆摊都不知道。所以一拿到图纸，我就想把所有人的明天都安排好。|那十二扇门，我明明已经敲过一次。怎么轮到妈妈，就觉得不用再问了呢？|那夜我蹲到腿麻才明白司机需要什么。妈妈在这儿站了十年。|我今天还有一项重要工作。坐在边上，替两边都鼓掌。
+我最早学会讲道理，是想帮厨房里那个最后才坐下的人。后来我自己也没让别人好好吃顿饭。|安静区递过来的纸条，我当年每一张都看。她那封邮件，我只读了标题。|我还记得那个暂停手势。她已经朝我比了许多年了。|有句话我想练习一下。嗯，你说得对。我还挺喜欢这句话的。
+我想把等待变成一件有尽头的事。只要能在表上填一个时间，就好像不会再有小孩被落在长椅上。|那两页记录里，我写了每一个终点站。可她当年去了哪里，我到现在都不知道。|我一直记得那个找到姑姑的女孩。那天我是多么羡慕她。|现在我偶尔也说改天。说完还会笑一笑，世界居然照样转。
+我记得谁不吃葱，谁喜欢粥稠一点。有人问我想吃什么，我却先看看锅里还剩下什么。|一碗粥能分成两份。这么大一家人的事，怎么就成了我一个人的？|十二岁我就敢请人帮忙。后来怎么越长大，越开不了这个口了？|今天不吃剩下的。我要一碗刚出锅的，卧两个蛋。
+只要货没少，账没错，摊位排得整整齐齐，我就不用再当那个在雨里挨骂的小孩。|我替每一笔账找到了负责人。躺在这儿这几天，我倒希望没人来签字。|交接这件事，我从十三岁教人教到现在。最难教的那个原来是我。|梨甜不甜我能尝出来。至于今天卖了多少，我忍住没问。
+站在镜头后面，不用担心谁会让我让一让。慢慢地，我比谁都在乎画面里是不是少了一个人。|小夏可以决定不站进去。那天我却没有被问过。|我能从三十七双手里认出自己的手。奶奶的手呢，我还认得吗？|这回我想坐中间。麻烦大家，往两边让一让。
+东西坏了有个好处。只要肯花时间，总能找到那个接触不良的地方。人坐在我面前，我反而不知道手往哪放。|师傅说，父亲曾经一整夜对着收音机等我的消息。今天他又在等。|好像只有把旋钮装反那天，我们俩才真像一对说个没完的父子。|这台就不修了。把门再推开一点，你听见了吗？
+有些话说出来就变了颜色。我只好等一束差不多的光，等它替我把那一天照给人看。|那盒群青的颜色我还调得出。妈妈口红的红，我试了十年。|我把四张色片叠在一起。原来当年最底下的那张，一直是红色。|别急着拍，等风吹过来。这幅画今天只演这一次。
+以前只要拼命往前跑，就听不见身后的人说我家连船都没了。后来我是真喜欢水面上那股风。|球离开手的那一下我还记得。空着两只手，也可以等队友把球传回来。|那双二手鞋我一直留着。原来我很早就试过，喊暂停以后还有下一场。|上一次赢是什么时候？真想不起来。上一次玩得开心？就是刚才。
+我小时候真以为自己有个本事，能让快要摔碎的碗停在半空。长大后，只要有人皱眉，我就想赶紧做点什么。|爷爷那天什么都没让我演。那是我小时候最轻松的一个晚上。|爷爷笑完会问我手酸不酸。后来掌声越来越大，再也没人问过。|你别催我谢幕。等我笑够了，咱们再慢慢走回去。`.split('\n').map(x=>x.split('|'))
+</script><script>const signs=`白羊|3.21–4.19|先迈一步|7|社区篮球赛的记分员说女生只能当啦啦队。身边的姑娘捏着球，脸涨得通红。哨声就要响了。|当面要求改规则|另组一队，约他们下周比|当时你站出来说话，比赛却被叫停。多年后你收到第一份公开招募表，性别那一栏消失了。|当年凑出来的队伍一直没散。今天群里又有人喊，“差一个，谁来？”|勇气有时是先站出来，有时是耐心等到下一场。
+金牛|4.20–5.20|守住日常|12|你每周去的早餐摊要关了。老板娘把写了三十年的价目牌摘下来，说以后这条街不会再有这个味道。|跟她学一次揉面|买下旧招牌留给街坊|你揉的面总有点硬。可每逢难熬的清早，手掌一触到面粉，心就慢慢静下来。|旧招牌挂进社区厨房。来认那块牌子的人，带来了各家的拿手菜。|你能带走的安稳，往往藏在一双手里。
+双子|5.21–6.21|听见两面|9|两个最要好的朋友闹翻了。你先后收到两段语音，讲的是同一件事，却像隔了两场雨。|约他们轮流讲完|把各自没听清的地方写下来|那次见面没有和好。但今天其中一人发来消息，“这回我忍住了，等他说完。”|那本记有两种说法的薄册子跟了你很多年。你又添了一页，标题叫“也许我听错了”。|一件事可以有两种讲法，你也可以有自己的判断。
+巨蟹|6.22–7.22|留一盏灯|3|合租的朋友半夜搬走，桌上留着一把备用钥匙。你回家时，第一次觉得玄关那盏灯太亮了。|问她到了没有|把空房布置成自己的角落|你们后来约好，谁先回家就发一张窗外的天。有几年，这成了你最稳定的问候。|最初只有一把椅子。几次搬家，你都先安放它，然后才觉得自己到了家。|照看一个人，也可以从给自己留个位置开始。
+狮子|7.23–8.22|站到光里|8|散场时，主持人念错了幕后人员的名字。追光还亮着，门口已经有人起身。那张名单是你熬夜核对的。|借话筒重念一遍|把幕后的人请到台前|有人嫌你小题大做。可每年这个时候，仍有一条短信准时到达，“谢谢你把我的名字念对。”|那张谢幕照一直贴在后台。站在角落的人后来做了导演，每次都坚持让全组一起鞠躬。|你学会把光打向别人，也不再躲开自己的掌声。
+处女|8.23–9.22|容许缺口|10|志愿印刷的纪念册有一个小错字。重印要花掉活动最后的经费，明早第一班车就要带走它们。|一页页手写订正|随书附上勘误卡|改到半夜，朋友推门来帮忙。后来每当你又想独自扛下所有细节，她就发来一支红笔的照片。|勘误卡背面印成了读者回信栏。多年后，装回信的纸箱比纪念册还重。|认真可以留有余地，尤其是给自己。
+天秤|9.23–10.23|说出偏爱|13|旅行的最后一晚，朋友想去夜市，同行的人想早睡。大家说听你的。你已经习惯先问谁更想去。|说我想逛到打烊|约好分开走，明早再见|那晚买的小铜铃跟着你搬了好几次家。每次响起，你都记得自己其实有很清楚的喜好。|第二天早餐桌上，三个人都聊得很开心。你以后再也没有强求每张合照里都要人齐。|你自己的意愿，也该在天平上占一点分量。
+天蝎|10.24–11.22|决定信任|4|你写给朋友的私信被转发。她在海堤上道歉，说明早就把所有记录删掉。浪一次次拍上台阶。|说清哪些话伤到了我|请她先把转发收回来|你们隔了一年才重新来往。如今重要的话，她总会先问一句，“能跟别人说吗？”|你们没有重新成为好友。但那封请求删除的短信提醒你，你有权决定谁能读自己的故事。|亲近有自己的速度，边界也可以说得很清楚。
+射手|11.23–12.21|去远一点|6|车站贴着一张招募启事，去山村帮忙整理旧书，食宿自理。口袋里的钱恰好只够来回车票。|先打电话争取住宿|在本地办一次换书会|借宿的那户人家每年寄来一张山里的明信片。今年，图书室终于装上了暖气。|换书会办到了第十二个城市。那本最初拿出去交换的书，绕了一圈又回到你的手里。|路可以从家门口开始，也允许随时转弯。
+摩羯|12.22–1.19|迟到的休息|11|你存了一年的钱，终于够买第一台电脑。店员问要不要加钱延保，你却在想这个周末还要不要接零工。|空出周日，什么也不安排|最后再做一单，攒维修费|你还留着那天拍的第一张照片，午后两点的天花板。第一次，休息没有让生活垮掉。|电脑后来真坏了。修好那天你也立了条规矩，往后每个计划都要算上休息的时间。|你可以为明天筹划，也可以给今天放个假。
+水瓶|1.20–2.18|另一种规则|14|旧学校要清空失物柜。里面有二十多把伞，找不到主人。照规定，下周一就得全部处理掉。|申请改成共享伞架|拍一份没有失主姓名的图册|如今伞架已经换了四个。有人总把坏掉的伞带回家，修好再送回来。|图册意外找到了七位失主。剩下的伞成了一场展览，门票是一段关于雨的记忆。|一个没人追问的惯例，也会因为你停下来而改变。
+双鱼|2.19–3.20|梦有回声|4|码头的老人说，海上每盏船灯都是一个人没能讲完的梦。你明知他在编故事，却没有急着走。|记下他讲过的梦|问问他自己想去哪儿|你把那些故事录成很短的睡前音频。最常听它们的人，其实是加班回家的自己。|他想去的地方只是隔岸的小街。多年后你们终于一起坐船过去，吃了一碗很普通的面。|你可以相信故事，也可以问问讲故事的人需要什么。`.split('\n').map(x=>x.split('|'))
+const quiz=`IE|刚下课，窗外突然放晴。你更想怎么度过这一小时？|戴上耳机，自己沿河走走|叫上几个同学，一起去晒太阳
+SN|走进一家即将关门的旧书店，你先注意到什么？|泛黄的书页和柜台上的旧算盘|这家店几十年里发生过的故事
+TF|朋友的演讲没入选，来问你哪里出了问题。你会先……|一起看评语，找出能改的部分|问问此刻最让朋友难过的是什么
+JP|下周你要独自到陌生城市待两天。出发前你倾向于……|排好路线，订好想去的地方|订下住处，到了再随心走走
+EI|小组刚拿到一道没有标准答案的题。你比较习惯……|边讨论边整理自己的想法|先写下几个想法，再开口讨论
+NS|学一台没用过的相机，你更希望老师先讲……|光线怎样变成照片里的情绪|每一个按钮具体能改变什么
+FT|两个人都想要最后一个展位，你最先考虑……|谁失去这次机会会更难补救|按事先约好的条件，谁更符合
+PJ|排练忽然取消，多出半天。哪种感觉更像你？|有点开心，可以看看会碰见什么|先翻日程，找件最想做完的事
+IE|有件开心的事发生了，你往往先……|独自回味一阵，再告诉最亲近的人|马上找人聊，分享时感觉更真切
+NS|看完一部电影，散场路上你更常聊起……|结尾可能暗示的另一层意思|某场戏里特别真实的动作或声音
+TF|给团队写反馈，你最希望它首先做到什么？|问题说得准确，依据经得起追问|让收到反馈的人感到被理解
+PJ|面对几个都喜欢的方案，你在什么时候最放松？|还可以试验，随时能调整方向|已经选定一个，可以专心推进`.split('\n').map(x=>x.split('|'))
+</script><script>const sim=document.createElement('div')
+sim.id='sim';document.body.append(sim)
+const tracks=Array.from({length:12},(_,i)=>Object.assign(new Audio(),{preload:'none',src:'audio/'+i+'.mp3'}))
+let run={},draft={},view='',soundOn=true,quiet=false,score=-1,cue=-1,autoplay=false,clockId,beat=0,weather=-1,mode=0
+try{run=JSON.parse(localStorage.getItem('island3')||'{}');quiet=localStorage.quiet==='1';soundOn=localStorage.muted!=='1'}catch{}
+function remember(){try{localStorage.island3=JSON.stringify(run);localStorage.quiet=+quiet;localStorage.muted=+!soundOn}catch{}}
+function stopClips(){tracks.forEach(t=>t.pause());score=cue=-1}
+function music(n,f=-1){
+ if(!soundOn||document.hidden){stopClips();return}
+ if(score!==n){
+  if(score>=0)tracks[score].pause()
+  score=n
+  if(n>=0){let t=tracks[n];t.currentTime=0;t.loop=true;t.volume=[.42,.3,.39,.26][n];t.play().catch(()=>{score=-1})}
+ }
+ if(cue>=0)tracks[cue].pause()
+ cue=quiet&&[7,8].includes(f)?-1:f
+ if(cue>=0){let t=tracks[cue];t.currentTime=0;t.volume=cue===7?.28:cue===11?.29:.45;t.play().catch(()=>{})}
+}
+function toggleSound(){soundOn=!soundOn;remember();music(...currentMix());topbar()}
+function toggleQuiet(){quiet=!quiet;remember();if(quiet&&[7,8].includes(cue))tracks[cue].pause();topbar()}
+function currentMix(){return view==='play'?mixFor():view==='end'?[0]:[0]}
+function topbar(){
+ const h=$('#simbar')
+ if(!h)return
+ h.innerHTML='<button class="brand" onclick="home()">'+icon('logo')+'心屿</button><div class="simNav">'+(view==='home'?'<button onclick="gallery()">角色相遇</button>':'<button onclick="home()">回到首页</button>')+'<button onclick="toggleQuiet()" title="单独控制争吵与哭泣声">'+(quiet?'冲突音已关':'冲突音已开')+'</button>'+btn(soundOn?'关闭声音':'开启声音',soundOn?'sound':'mute','toggleSound()')+'</div>'
+}
+function frame(v,html,b=-1){
+ clearTimeout(clockId);view=v;weather=b;document.body.className='simulation';document.body.style.cssText='';page=4;sim.hidden=false
+ const previous=sim.querySelector('.backdrop')
+ const same=previous&&previous.dataset.art===String(b)
+ sim.innerHTML='<div class="backdrop" data-set="'+Math.floor(b/4)+'"></div><div class="veil"></div><div id="simbar"></div><div class="zone '+v+'">'+html+'</div>'
+ if(same)sim.querySelector('.backdrop').replaceWith(previous)
+ sim.querySelector('.backdrop').dataset.art=b
+ topbar();sizeStage();scrollTo(0,0)
+}
+function sizeStage(){
+ if(weather<0||sim.hidden)return
+ const e=$('.backdrop'),w=Math.max(e.clientWidth,e.clientHeight*16/9)*1.014,h=w*9/16
+ e.style.backgroundSize=w*2+'px '+h*2+'px'
+ e.style.backgroundPosition=((e.clientWidth-w)/2-weather%2*w)+'px '+((e.clientHeight-h)/2-(weather%4>1?h:0))+'px'
+}
+addEventListener('resize',sizeStage)
+function gallery(k=data.id){
+ clearTimeout(clockId);stopClips();autoplay=false;sim.hidden=true;weather=-1;view='';selectStory(k)
+}
+function home(){
+ autoplay=false;if(audible)ambient()
+ stopClips();draft={z:-1,a:[]}
+ const resume=run.k!=null?'<button class="resume" onclick="resumeLife()">继续 · '+roles[run.k][0]+'　'+(run.i===10?'人生回顾':chapter().age+' 岁')+icon('right')+'</button>':''
+ frame('home','<section class="welcome fade"><div class="eyebrow">心屿　/　人生模拟器</div><h2>这一生，<br>你想怎么过？</h2><p>选一个星座，回答 12 个问题。<br>从童年走到白发，看看你的选择会把你带去哪里。</p><div class="simNav"><button class="primary" onclick="zodiac()">'+icon('play')+(resume?'全新人生':'开启人生')+'</button>'+resume+'</div></section><div class="homeFoot">12 星座　 ·　16 种人格　 ·　交互式故事</div>')
+}
+function zodiac(){
+ music(0,5)
+ frame('sign','<section class="panel fade"><div class="eyebrow">第一步　 /　 星座</div><h2>你的故事从哪颗星开始？</h2><p>星座会带来一段专属际遇。人格由下一步的情境选择匹配。</p><div class="zgrid">'+signs.map((s,i)=>'<button onclick="pickSign('+i+')" class="'+(i===draft.z?'marked':'')+'"><b>'+String.fromCodePoint(9800+i)+'︎</b>'+s[0]+'座<small>'+s[1]+'</small></button>').join('')+'</div></section>')
+}
+function pickSign(z){draft={z,a:[]};ask()}
+function ask(){
+ const n=draft.a.length
+ if(n===12){result();return}
+ const q=quiz[n]
+ frame('test','<section class="panel fade"><div class="eyebrow">'+signs[draft.z][0]+'座　 /　 人格小测　 '+String(n+1).padStart(2,0)+' / 12</div><div class="progress">'+quiz.map((_,i)=>'<i class="'+(i<=n?'lit':'')+'"></i>').join('')+'</div><h2>'+q[1]+'</h2><div class="answers">'+[0,1].map(i=>'<button onclick="answer('+i+')">'+q[2+i]+icon('right')+'</button>').join('')+'</div><button class="under" onclick="earlier()">‹　'+(n?'上一题':'重选星座')+'</button></section>')
+}
+function answer(i){draft.a.push(i);ask()}
+function earlier(){if(!draft.a.length)zodiac();else{draft.a.pop();ask()}}
+function classify(a){
+ let chars=a.map((x,i)=>quiz[i][0][x])
+ return ['IE','NS','TF','PJ'].map(pair=>chars.filter(x=>x===pair[0]).length>1?pair[0]:pair[1]).join('')
+}
+function result(){
+ const type=classify(draft.a),k=stories.findIndex(s=>s[0]===type),r=roles[k],z=signs[draft.z]
+ draft.k=k
+ frame('result','<section class="panel fade"><div class="casting">'+face(k)+'<div><div class="eyebrow">'+type+'　×　'+z[0]+'座</div><h2>'+r[0]+'</h2><p>'+r[1]+'　·　'+r[2]+'</p></div></div><h3>《'+lives[k][0][0]+'》</h3><p>'+lives[k][1][0].split('~')[0]+'</p><p class="notice">本篇涉及家庭困境、失去或冲突。可略过童年开场。星座和小测仅用于故事匹配，不作心理诊断。'+(run.k!=null?'开始后会替换上一次模拟进度。':'')+'</p><div class="simNav"><button class="primary" onclick="beginLife(0)">进入童年 '+icon('right')+'</button><button onclick="beginLife(1)">略过开场</button><button onclick="earlier()">改答案</button></div></section>')
+}
+function beginLife(i){run={...draft,i,c:[],floor:i};if(i)quiet=true;resumeLife()}
+function resumeLife(){autoplay=false;beat=run.beat||0;renderLife()}
+function chapter(){
+ const {k,z,c,i}=run,L=lives[k],S=signs[z],j=[0,1,2,-1,3,4,-2,5,6,7][i]
+ const ages=L[0][1].split(' ').map(Number),art=L[0][2].split(' ').map(Number)
+ let age=j===-1?ages[2]+2:j===-2?ages[4]+3:ages[j],b=j<0?+S[3]:art[j]
+ let slot=[1,3,4,7].indexOf(i),row=j>=0?L[j+1]:null
+ let phrase=j===-1?S[4]:j===-2?S[7+c[1]]:j===7?row[0]+'~'+row[1+c[0]]:j===2?row[c[0]]:j===4?row[c[2]]:j===6?row[c[3]]:row[0]
+ if(i===5)phrase+='~'+reflections[k][0]
+ if(i===7)phrase+='~'+reflections[k][1+c[0]]
+ if(i===9)phrase+='~'+reflections[k][3]
+ const options=slot===-1?[]:j===-1?S.slice(5,7):row.slice(1)
+ const lines=phrase.split('~').flatMap(s=>{
+  if(s.length<=58||s.includes('：'))return [s]
+  let at=s.indexOf('。',22);return at>0&&at<s.length-11?[s.slice(0,at+1),s.slice(at+1)]:[s]
+ })
+ return {age,b,lines,options,slot,title:j<0?S[2]:L[0][0]}
+}
+function mixFor(){
+ const {k,i}=run,{b,lines}=chapter()
+ let n=[2,1,0,0,2,1,0,1,3,0][i],f=-1
+ if(i===0){f=b===0?7:b===1||b===6?4:b===2?8:-1;if(beat)f=b===0&&beat===1?4:-1}
+ else if(i===1&&b===14)f=6
+ else if(i===2)f=[2,3,11,14].includes(k)?9:5
+ else if(i===3)f=b===14?6:b===13?9:5
+ else if(i===7&&[0,1,5,9,11,15].includes(k)&&beat===0)f=8
+ else if(i===8)f=/笑/.test(lines[beat])?11:5
+ else if(i===9)f=beat>1?-1:beat===0?([2,4,7,8,10,12,14].includes(k)?10:5):[12,15,10,11,14].includes(k)?11:9
+ if(b===5&&f<0&&!beat)f=4
+ return [n,f]
+}
+function atAge(k,age){
+ if(age>=16&&age<60)return face(k)
+ return '<i class="face '+(age<16?'kid':'elder')+'" style="--row:'+(0.5+Math.floor(k/4)*33)+'%;--col:'+(0.5+(k%4)*33)+'%"></i>'
+}
+function renderLife(){
+ run.beat=beat;remember()
+ if(run.i===10){ending();return}
+ const {age,b,lines,options,title}=chapter(),{i,k,z}=run,here=lines[beat],last=beat===lines.length-1,choosing=last&&options.length,split=here.indexOf('：'),speaker=split>0&&split<8?here.slice(0,split):roles[k][0]+' · '+(i===9?'回望':'心声')
+ const quote=split>0&&split<8?here.slice(split+1):here
+ let header='<div class="era"><div class="eyebrow">'+stories[k][0]+'　·　'+signs[z][0]+'座　 /　'+title+'</div><h2>'+age+' <small>岁</small></h2></div>'
+ const guest=split>0&&split<8
+ if(!guest&&((i===0&&beat===0)||i===9||i===8||((i===5||i===7)&&last)))header+='<div class="closeup">'+atAge(k,age)+'<span>'+roles[k][0]+'　·　'+age+' 岁</span></div>'
+ const content='<article class="script fade"><div class="timeline">'+Array.from({length:10},(_,j)=>'<i class="'+(j<=i?'lit':'')+'"></i>').join('')+'</div><div class="person">'+(guest?'<i class="echoIcon">“</i>':atAge(k,age))+'<strong>'+speaker+'</strong><button onclick="toggleAuto()" id="autobtn">'+(autoplay?'暂停演绎':'自动演绎')+'</button></div><p>'+quote+'</p><div class="ctrl">'+((i>run.floor||beat)?'<button class="prev" onclick="rewind()">‹ 上一步</button>':'')+(choosing?options.map((x,n)=>'<button class="pick" onclick="decide('+n+')">'+x+icon('right')+'</button>').join(''):'<button class="primary" onclick="forward()">'+(last?i===9?'回顾一生':'下一幕':'继续')+icon('right')+'</button>')+'</div></article>'
+ frame('play',header+content,b);if(reduced)renderWeather(0);music(...mixFor());schedule()
+}
+function schedule(){
+ clearTimeout(clockId)
+ if(!autoplay||view!=='play'||document.hidden)return
+ const ch=chapter()
+ if(ch.options.length&&beat===ch.lines.length-1)return
+ clockId=setTimeout(forward,Math.max(4700,ch.lines[beat].length*225+950))
+}
+function toggleAuto(){autoplay=!autoplay;$('#autobtn').textContent=autoplay?'暂停演绎':'自动演绎';schedule()}
+function forward(){
+ const ch=chapter()
+ if(beat<ch.lines.length-1)beat++
+ else if(ch.options.length)return
+ else{run.i++;beat=0}
+ renderLife()
+}
+function decide(value){
+ const ch=chapter();if(ch.slot<0)return
+ run.c[ch.slot]=value;run.c.length=ch.slot+1
+ run.i++;beat=0;renderLife()
+}
+function rewind(){
+ autoplay=false
+ if(beat)beat--
+ else if(run.i>run.floor){run.i--;const ch=chapter();beat=ch.lines.length-1;if(ch.slot>=0)run.c.length=ch.slot}
+ renderLife()
+}
+function ending(){
+ autoplay=false
+ const {k,z,c}=run,L=lives[k],s=signs[z]
+ let log=[L[2][1+c[0]],s[5+c[1]],L[4][1+c[2]],L[6][1+c[3]]]
+ frame('end','<section class="panel fade"><div class="casting">'+face(k)+'<div><div class="eyebrow">'+stories[k][0]+'　×　'+s[0]+'座　 /　'+roles[k][0]+'</div><h2>'+L[0][0]+'</h2></div></div><p>'+L[7][c[3]]+'</p><div class="record">'+log.map((x,i)=>'<div><small>'+['年少','际遇','初入社会','转折'][i]+'</small>'+x+'</div>').join('')+'</div><p>'+s[9]+'</p><div class="simNav"><button class="primary" onclick="gallery('+k+')">与'+roles[k][0]+'相遇</button><button onclick="rewind()">回看上一幕</button><button onclick="home()">新人生</button></div></section>',15)
+ music(0,5)
+}
+document.addEventListener('visibilitychange',()=>{if(!view)return;if(document.hidden){stopClips();clearTimeout(clockId)}else{music(...currentMix());schedule()}})
+document.addEventListener('keydown',e=>{
+ if(!view)return
+ if(e.key==='Escape'){e.stopImmediatePropagation();home()}
+ if(view==='play'&&e.key==='ArrowRight')forward()
+ if(view==='play'&&e.key==='ArrowLeft')rewind()
+},true)
+home()
+function renderWeather(t){
+ const d=Math.min(devicePixelRatio||1,2),w=innerWidth,h=innerHeight
+ if(canvas.width!==Math.round(w*d)||canvas.height!==Math.round(h*d)){canvas.width=Math.round(w*d);canvas.height=Math.round(h*d)}
+ ctx.setTransform(d,0,0,d,0,0);ctx.clearRect(0,0,w,h)
+ const rain=[0,1,5,9].includes(weather),snow=weather===6,leaves=[10,15,12].includes(weather)
+ if(rain&&!reduced&&cue===4){
+  let sec=tracks[4].currentTime
+  if(sec>.36&&sec<.91){ctx.fillStyle='rgba(178,202,255,'+(.2*Math.sin((sec-.36)*5.7))+')';ctx.fillRect(0,0,w,h)}
+ }
+ const n=rain?290:snow?128:55
+ for(let i=0;i<n;i++){
+  const z=.3+(i*71%99)/56
+  let y=((i*1613.7+t*z*(rain?.38:snow?.034:leaves?.019:-.009))%h+h)%h
+  let x=((i*671.1+mx*32*z+(rain?-.19*y:Math.sin(t*.0006+i)*z*23))%w+w)%w
+  ctx.globalAlpha=(rain?.12:snow?.36:.2)*z*(.73+.27*Math.sin(t*.001+i))
+  ctx.fillStyle=snow?'#edf5ff':leaves?'#ffca73':'#ffdf9e'
+  if(rain){ctx.strokeStyle='#b2dafe';ctx.lineWidth=z*.68;ctx.beginPath();ctx.moveTo(x,y);ctx.lineTo(x-3*z,y+16*z);ctx.stroke()}
+  else{ctx.beginPath();ctx.ellipse(x,y,z*(leaves?2.4:1.15),z*.95,i+t*.001,0,Math.PI*2);ctx.fill();if(z>1.6){ctx.globalAlpha*=.15;ctx.beginPath();ctx.arc(x,y,z*3,0,7);ctx.fill()}}
+ }
+ ctx.globalAlpha=1;ctx.resetTransform()
+}
+addEventListener('pointermove',e=>{if(!view||reduced)return;sim.style.setProperty('--sx',-mx*21+'px');sim.style.setProperty('--sy',-my*15+'px')})
+addEventListener('resize',()=>{if(reduced&&view)renderWeather(0)})
+
+
+</script></html>
+
