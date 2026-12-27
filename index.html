@@ -3,7 +3,7 @@
   <head>
     <meta charset="UTF-8" />
     <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover" />
-    <meta name="theme-color" content="#071221" />
+    <meta name="theme-color" content="#392339" />
     <meta name="mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-capable" content="yes" />
     <meta name="apple-mobile-web-app-status-bar-style" content="default" />
@@ -16,8 +16,8 @@
     <title>晶序 | 水晶匹配与自由串珠</title>
     <link rel="icon" href="./assets/characters/blue-snow-girl-icon.webp" type="image/webp" />
     <link rel="apple-touch-icon" href="./assets/characters/blue-snow-girl-icon.png" />
-    <link rel="preload" as="image" href="./assets/backgrounds/ice-queen-bg.webp" />
-    <link rel="stylesheet" href="./styles.css?v=20261102d" />
+    <link rel="preload" as="image" href="./assets/jade0.webp" />
+    <link rel="stylesheet" href="./styles.css?v=jade-v2" />
   </head>
   <body class="access-locked">
     <svg class="svg-defs" aria-hidden="true">
@@ -75,14 +75,16 @@
     </svg>
     <section class="access-gate" id="access-gate" aria-labelledby="access-gate-title">
       <div class="access-gate-card">
-        <img class="access-gate-avatar" src="./assets/characters/blue-snow-girl-icon.webp" alt="" />
-        <p class="panel-kicker">晶序 · 私享入口</p>
-        <h1 id="access-gate-title">先输入访问口令</h1>
-        <p class="access-gate-copy">输入购买后获得的四位数字，打开你的水晶搭配空间。</p>
+        <div class="still"><div class="signature"><i>✧</i> 晶序 <small>JING XU</small></div><div class="caption">紫水晶　×　紫龙晶 <small>配色示意</small></div></div>
+        <div class="pass">
+        <img hidden class="access-gate-avatar" src="./assets/characters/blue-snow-girl-icon.webp" alt="" />
+        <p class="panel-kicker">JING XU　 /　私享空间</p>
+        <h1 id="access-gate-title">一珠一色，<br>串成你的晶序。</h1>
+        <p class="access-gate-copy">输入购买后收到的 4 位口令，开始搭配。</p>
         <form class="access-gate-form" id="access-gate-form">
-          <label for="access-password">四位访问密码</label>
+          <label for="access-password">访问口令</label>
           <input
-            id="access-password"
+            id="access-password" placeholder="· · · ·"
             name="password"
             type="password"
             inputmode="numeric"
@@ -95,7 +97,7 @@
           <button class="primary-action" type="submit">进入晶序</button>
         </form>
         <p class="access-gate-error" id="access-gate-error" role="status" aria-live="polite"></p>
-        <p class="access-gate-note">仅用于访问体验，不代表正式内容授权或支付凭证。</p>
+        <p class="access-gate-note">口令仅用于进入搭配空间，请妥善保管。</p></div>
       </div>
     </section>
 
@@ -107,7 +109,7 @@
           </span>
           <span class="brand-copy">
             <strong>晶序</strong>
-            <small>把此刻，串成一条路</small>
+            <small>JING XU　 /　晶石手作</small>
           </span>
         </a>
 
@@ -130,7 +132,7 @@
           <a href="./haojia/">好价精选</a>
           <span> · </span>
           <a href="./digital-twin/">数字样机</a>
-          <span> · 象征与情绪偏好工具，非医疗建议</span>
+          <span> · 仅供搭配参考</span>
         </p>
       </header>
 
@@ -138,33 +140,20 @@
         <section class="app-view is-active" id="view-test" data-view-panel="test">
           <div class="view-heading test-heading">
             <div>
-              <p class="eyebrow">1 秒水晶测配</p>
-              <h1>你现在适合什么水晶？</h1>
-              <p>任选一种入口告诉晶序：星座、五行、人格，或最近最想疏解的事。</p>
+              <p class="eyebrow">01　 /　水晶测配</p>
+              <h1>今天，想戴什么颜色？</h1>
+              <p>从星座、五行、人格或当下心情出发，挑一颗主石，配两颗伴石。</p>
             </div>
             <div class="status-chip">
               <span class="status-dot" aria-hidden="true"></span>
-              <span id="engine-status">测配引擎已就绪</span>
-            </div>
-          </div>
-          <div class="healing-intro">
-            <img
-              class="spirit-image"
-              src="./assets/characters/blue-snow-girl.webp"
-              alt="蓝发水晶少女晶灵"
-              decoding="async"
-            />
-            <div>
-              <p class="panel-kicker">给今天的你</p>
-              <h2>先选一个最像此刻的入口</h2>
-              <p>不用想太多，先跟着第一感觉走。晶序会替你把这份心情整理成一条手链。</p>
+              <span id="engine-status">可开始测配</span>
             </div>
           </div>
           <div class="portrait-entry">
             <div>
               <p class="panel-kicker">人格画像</p>
-              <h2>你喜欢的水晶，也在说你是什么样的人</h2>
-              <p>结合喜欢的水晶、星座、五行与人格，生成一份性格侧写、生活建议和专属水晶搭配。</p>
+              <h2>从喜欢的晶石，读懂你的偏好</h2>
+              <p>选几颗喜欢的珠子，再结合星座、五行和人格，看看另一种搭配。</p>
             </div>
             <button class="primary-action compact" id="open-portrait-button" type="button">开始画像</button>
           </div>
@@ -174,7 +163,7 @@
               <div class="panel-heading">
                 <div>
                   <p class="panel-kicker">选择入口</p>
-                  <h2 id="form-title">从最像你的地方开始</h2>
+                  <h2 id="form-title">选一个起点</h2>
                 </div>
                 <span class="step-mark">01</span>
               </div>
@@ -223,17 +212,10 @@
                   <span></span>
                   <span></span>
                 </div>
-                <p class="panel-kicker">你的水晶配方</p>
-                <h2 id="result-title">答案会在选择后出现</h2>
-                <p>你会得到一颗主石、两颗辅助石、能量柱状图、静心方法和一句赠言。</p>
-                <div class="preview-dimensions" aria-label="测配维度">
-                  <span>稳定</span>
-                  <span>清晰</span>
-                  <span>勇气</span>
-                  <span>柔软</span>
-                  <span>直觉</span>
-                  <span>行动</span>
-                </div>
+                <p class="panel-kicker">示例搭配　 /　效果示意</p>
+                <h2 id="result-title">紫藤暮色</h2>
+                <p>透亮的葡萄紫之间，穿插几颗带银白旋纹的紫龙晶。细金隔珠让两种紫色各自清晰。</p>
+                <button type="button" class="secondary-action" id="try-violet">试戴这组配色　→</button>
               </div>
 
               <div class="result-content" id="result-content" hidden>
@@ -267,12 +249,12 @@
                 <div class="result-section">
                   <div class="section-heading">
                     <div>
-                      <p class="panel-kicker">组合能量</p>
-                      <h3>六维情绪力量</h3>
+                      <p class="panel-kicker">配色与寓意</p>
+                      <h3>六种偏好</h3>
                     </div>
                     <span class="section-note" id="energy-dominant-label">直觉领先</span>
                   </div>
-                  <div class="energy-chart" id="result-energy-chart" role="img" aria-label="组合情绪力量柱状图"></div>
+                  <div class="energy-chart" id="result-energy-chart" role="img" aria-label="组合搭配寓意柱状图"></div>
                 </div>
 
                 <div class="result-section">
@@ -308,9 +290,9 @@
         <section class="app-view" id="view-studio" data-view-panel="studio" hidden>
           <div class="view-heading">
             <div>
-              <p class="eyebrow">自由串珠台</p>
-              <h1>你的手链，你决定每一颗</h1>
-              <p>挑选水晶与 6 / 8 / 10 / 12 毫米珠径，实时看到手链、颗粒数量与组合能量。</p>
+              <p class="eyebrow">02　 /　自由串珠</p>
+              <h1>亲手串一条手链</h1>
+              <p>先选珠径，再点喜欢的晶石。点预览中的圆珠，可调整排列或删减。</p>
             </div>
             <div class="heading-actions">
               <button class="secondary-action" id="load-sample-button" type="button">载入示例</button>
@@ -383,7 +365,7 @@
                   aria-label="自由组合的水晶手链预览，点击珠子可选中"
                 ></canvas>
                 <div class="canvas-empty" id="studio-canvas-empty">
-                  <span>从左侧加入第一颗珠子</span>
+                  <span>选好晶石后，点「加入下一颗」</span>
                 </div>
                 <div class="bead-action-popover" id="bead-action-popover" hidden>
                   <button class="bead-action-button is-add" id="bead-action-add" type="button" aria-label="在这里增加一颗珠子">+</button>
@@ -391,7 +373,7 @@
                 </div>
               </div>
 
-              <div class="composition-stats" id="composition-stats"></div>
+              <div class="inspirations"><span>试一组配色</span><button data-look="0">紫藤</button><button data-look="1">海盐</button><button data-look="2">琥珀光</button><button id="restore-look" hidden>撤销</button></div><p class="render-note">圆珠为 AI 效果示意，纹理与色泽以实物为准。</p><div class="composition-stats" id="composition-stats"></div>
               <div class="bracelet-price-bar">
                 <div>
                   <span>实时参考价格</span>
@@ -403,12 +385,12 @@
               <div class="result-section energy-section studio-energy-section">
                 <div class="section-heading">
                   <div>
-                    <p class="panel-kicker">组合能量</p>
-                    <h3>正在形成的力量</h3>
+                    <p class="panel-kicker">配色与寓意</p>
+                    <h3>这条手链的六种偏好</h3>
                   </div>
                   <span class="section-note" id="studio-energy-label">等待添加</span>
                 </div>
-                <div class="energy-chart" id="studio-energy-chart" role="img" aria-label="定制手链的组合能量柱状图"></div>
+                <div class="energy-chart" id="studio-energy-chart" role="img" aria-label="定制手链的配色与寓意柱状图"></div>
               </div>
             </section>
 
@@ -463,9 +445,9 @@
         <section class="app-view" id="view-library" data-view-panel="library" hidden>
           <div class="view-heading">
             <div>
-              <p class="eyebrow">水晶图鉴</p>
-              <h1>先理解它，再决定是否靠近</h1>
-              <p>先看核心推荐，需要时再展开全部品种。支持按颜色、特征和场景查找。</p>
+              <p class="eyebrow">03　 /　水晶图鉴</p>
+              <h1>看见晶石的纹理</h1>
+              <p>从颜色、通透度和纹理认识一颗珠子。圆珠图为 AI 效果示意，选购前请核对实物。</p>
             </div>
           </div>
 
@@ -524,11 +506,11 @@
                     class="single-gem-canvas"
                     id="detail-gem-canvas"
                     role="img"
-                    aria-label="当前水晶的切面预览"
+                    aria-label="当前晶石的圆珠效果示意"
                   ></canvas>
                 </div>
                 <div>
-                  <p class="panel-kicker">当前水晶</p>
+                  <p class="panel-kicker">圆珠示意</p>
                   <h2 id="detail-name">紫水晶</h2>
                   <p class="crystal-en" id="detail-en">Amethyst</p>
                   <p class="detail-meaning" id="detail-meaning"></p>
@@ -537,7 +519,7 @@
                 </div>
               </div>
 
-              <div class="detail-facts">
+              <p id="material-notes"></p><div class="detail-facts">
                 <div>
                   <span>对应情绪</span>
                   <strong id="detail-emotion"></strong>
@@ -551,8 +533,8 @@
               <div class="detail-gallery-section" id="detail-gallery-section" hidden>
                 <div class="section-heading">
                   <div>
-                    <p class="panel-kicker">实拍参考</p>
-                    <h3>不同角度观察</h3>
+                    <p class="panel-kicker">纹理参考</p>
+                    <h3>近看色带与纹路</h3>
                   </div>
                 </div>
                 <div class="detail-gallery" id="detail-gallery"></div>
@@ -561,11 +543,11 @@
               <div class="result-section">
                 <div class="section-heading">
                   <div>
-                    <p class="panel-kicker">情绪力量</p>
+                    <p class="panel-kicker">搭配寓意</p>
                     <h3>六维象征图谱</h3>
                   </div>
                 </div>
-                <div class="energy-chart" id="detail-energy-chart" role="img" aria-label="当前水晶的情绪力量柱状图"></div>
+                <div class="energy-chart" id="detail-energy-chart" role="img" aria-label="当前水晶的搭配寓意柱状图"></div>
               </div>
 
               <div class="library-ritual">
@@ -622,9 +604,9 @@
         <section class="app-view" id="view-profile" data-view-panel="profile" hidden>
           <div class="view-heading">
             <div>
-              <p class="eyebrow">我的晶序</p>
-              <h1>把喜欢的水晶留下来</h1>
-              <p>收藏、最近浏览、上次测配结果和当前手链都集中在这里。</p>
+              <p class="eyebrow">04　 /　我的晶序</p>
+              <h1>我的收藏与手链</h1>
+              <p>重看最近浏览的晶石，或接着完成上次的设计。</p>
             </div>
           </div>
 
@@ -783,6 +765,7 @@
     <script src="./assets/beads/generated-all/manifest.js" defer></script>
     <script src="./assets/beads/core-gallery/manifest.js" defer></script>
     <script src="./assets/data/store-products.js" defer></script>
-    <script src="./app.js?v=20261102d" defer></script>
+    <script src="./app.js?v=jade-v2" defer></script>
   </body>
 </html>
+
