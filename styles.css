@@ -4404,7 +4404,15 @@ summary{cursor:pointer;color:var(--teal)}
 .profile-overview .profile-note{flex:1.6;min-width:180px}
 .profile-overview .profile-actions{display:flex;flex-wrap:wrap;margin:0}
 .profile-overview .profile-actions button{width:auto}
-.profile-list{max-height:370px}
+.profile-list{
+  grid-template-columns:minmax(0,1fr);
+  max-height:371px;
+  overflow-y:auto;
+  overflow-x:hidden;
+}
+@media(max-width:760px){
+  .profile-list{max-height:308px;max-height:min(308px,50dvh)}
+}
 .profile-item .gem-thumb{width:38px;height:38px}
 .related{font-size:12px;color:var(--muted);margin-top:40px}
 .related a{color:var(--teal)}
