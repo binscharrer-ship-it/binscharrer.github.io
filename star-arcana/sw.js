@@ -1,0 +1,4 @@
+const cacheName='star-arcana-1',files=['./','./index.html','./game.min.js','./sky.webp','./a.webp','./b.webp','./title.woff2','./theme.mp3','./icon-192.png','./icon-512.png','./manifest.webmanifest'];
+self.addEventListener('install',e=>e.waitUntil(caches.open(cacheName).then(c=>c.addAll(files)).then(()=>self.skipWaiting())));
+self.addEventListener('activate',e=>e.waitUntil(self.clients.claim()));
+self.addEventListener('fetch',e=>{if(e.request.method==='GET'&&e.request.url.startsWith(self.registration.scope))e.respondWith(fetch(e.request).catch(async()=>{const r=await (await caches.open(cacheName)).match(e.request,{ignoreSearch:true});return r||Response.error()}))})
