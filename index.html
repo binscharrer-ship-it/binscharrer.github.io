@@ -17,40 +17,9 @@
     <link rel="icon" href="./assets/jingxu-icon.png" type="image/png" />
     <link rel="apple-touch-icon" href="./assets/jingxu-icon.png" />
     <link rel="preload" as="image" href="./assets/jade0.webp" />
-    <link rel="stylesheet" href="./styles.css?v=atelier-4.1" />
+    <link rel="stylesheet" href="./styles.css?v=atelier-4.2" />
   </head>
-  <body class="access-locked">
-    <section class="access-gate" id="access-gate" aria-labelledby="access-gate-title">
-      <div class="access-gate-card">
-        <div class="still">
-          <div class="signature"><i data-icon="stars"></i>晶序 <small>JING XU</small></div>
-          <div class="cover-footer"><div class="caption"><span id="cover-caption">紫水晶 × 紫龙晶</span><small>AI 配色示意</small></div>
-          <div id="cover-pager" aria-label="预览配色" role="group"></div></div>
-        </div>
-        <div class="pass">
-        <p class="panel-kicker">CRYSTAL STUDIO　 /　私享空间</p>
-        <h1 id="access-gate-title">一珠一色，<br>串成你的晶序。</h1>
-        <p class="access-gate-copy">输入购买后收到的 4 位口令，开始搭配。</p>
-        <form class="access-gate-form" id="access-gate-form">
-          <label for="access-password">访问口令</label>
-          <input
-            id="access-password" placeholder="· · · ·"
-            name="password"
-            type="password"
-            inputmode="numeric"
-            pattern="[0-9]{4}"
-            maxlength="4"
-            autocomplete="off"
-            aria-describedby="access-gate-error"
-            required
-          />
-          <button class="primary-action" type="submit">进入晶序</button>
-        </form>
-        <p class="access-gate-error" id="access-gate-error" role="status" aria-live="polite"></p>
-        <p class="access-gate-note">作品保存在当前浏览器，可在「我的」备份。</p></div>
-      </div>
-    </section>
-
+  <body>
     <div class="app-shell" id="app-shell">
       <header class="app-header">
         <a class="brand" href="#home" aria-label="晶序首页">
@@ -773,6 +742,6 @@
     <script src="./assets/crystals/image-data.js" defer></script>
     <script src="./assets/beads/core-gallery/manifest.js" defer></script>
     <script src="./assets/data/store-products.js" defer></script>
-    <script src="./app.js?v=atelier-4" defer></script>
+    <script src="./app.js?v=atelier-4.2" defer></script>
   </body>
 </html>

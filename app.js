@@ -1509,21 +1509,6 @@
       start=null;if(Math.abs(dx)>50&&Math.abs(dx)>Math.abs(dy)*1.7)change(dx<0?1:-1);
     },{passive:true});
   }
-  function prepareCover(){
-    const hero=document.querySelector(".still");
-    if(!hero)return;
-    let index=0;
-    const show=i=>{
-      index=(i+5)%5;
-      const entry=lookbook[index];
-      hero.style.setProperty("--cover",`url("${photoFor(entry)}")`);
-      el("cover-caption").textContent=entry.caption;
-      hero.querySelectorAll("button").forEach((b,j)=>b.setAttribute("aria-pressed",j===index));
-    };
-    el("cover-pager").innerHTML=lookbook.map((entry,i)=>`<button type="button" aria-label="查看${entry.name}" data-cover="${i}"></button>`).join("");
-    hero.querySelectorAll("button").forEach(b=>b.onclick=()=>show(+b.dataset.cover));
-    swipe(hero,d=>show(index+d));show(0);
-  }
   // Observations refer to the illustrated swatches, not certified provenance.
   const study={
     "红胶花":["锈红 · 冰白","点状包裹体","把红色最集中的一颗放在中间，两边渐次减少红点。隔一颗白水晶，才能看清红点散开的形状。","白水晶 南红玛瑙 黄胶花"],
@@ -5204,62 +5189,6 @@
     }
   }
 
-  const ACCESS_DIGEST = "ee98d945";
-
-  function accessDigest(value) {
-    let hash = 2166136261;
-    const source = `jingxu-access-v1:${value}:ice`;
-    for (let index = 0; index < source.length; index += 1) {
-      hash ^= source.charCodeAt(index);
-      hash = Math.imul(hash, 16777619);
-    }
-    return (hash >>> 0).toString(16);
-  }
-
-  function unlockAccessGate() {
-    document.body.classList.remove("access-locked");
-    const gate = document.getElementById("access-gate");
-    if (gate) gate.hidden = true;
-    new CrystalApp();
-    window.scrollTo({ top: 0, behavior: "auto" });
-  }
-
-  function initAccessGate() {
-    const gate = document.getElementById("access-gate");
-    const form = document.getElementById("access-gate-form");
-    const input = document.getElementById("access-password");
-    const error = document.getElementById("access-gate-error");
-    if (!gate || !form || !input || !error) return;
-
-    input.addEventListener("input", () => {
-      input.value = input.value.replace(/\D/g, "").slice(0, 4);
-      error.textContent = "";
-    });
-
-    form.addEventListener("submit", (event) => {
-      event.preventDefault();
-      const value = input.value.trim();
-      if (!/^\d{4}$/.test(value)) {
-        error.textContent = "请输入完整的四位数字密码";
-        return;
-      }
-      if (accessDigest(value) !== ACCESS_DIGEST) {
-        error.textContent = "密码不正确，请检查后再试";
-        gate.classList.remove("is-shaking");
-        void gate.offsetWidth;
-        gate.classList.add("is-shaking");
-        input.select();
-        return;
-      }
-
-      error.textContent = "";
-      input.value = "";
-      unlockAccessGate();
-    });
-
-    if(!matchMedia("(pointer: coarse)").matches)window.setTimeout(()=>input.focus(),80);
-  }
-
-  decorate();prepareCover();initAccessGate();
-  if(!document.body.classList.contains("access-locked"))new CrystalApp();
+  decorate();
+  new CrystalApp();
 })();
